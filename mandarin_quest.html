@@ -436,7 +436,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </section>
 <div class="footer">Your progress is saved automatically in this browser · 学习愉快！ Have fun learning! <button onclick="resetProgress()">Reset progress</button></div>
 </div>
-<div class="modal" id="modal"><div class="game" id="game"></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Mandarin learning challenge"><div class="game" id="game"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
@@ -1360,7 +1360,7 @@ function renderQuestion() {
   $('game').innerHTML = `
     <div class="gamehead">
       <div><div class="eyebrow">${headerEyebrow}</div><h3>Challenge ${index + 1} of ${sessionItems.length}</h3></div>
-      <button class="close" onclick="closeModal()">×</button>
+      <button class="close" onclick="closeModal()" aria-label="Close challenge">×</button>
     </div>
     <div class="questmeta">
       <span>Progress</span>
