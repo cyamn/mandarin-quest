@@ -14,7 +14,7 @@
 <meta name="claude:search" content="Mandarin Quest is a mobile-friendly game for learning Chinese from HSK 1 to HSK 6. You tap through a winding quest path, answer quick vocabulary, grammar and idiom questions, and earn stars, combos, XP and a daily streak. It looks like a dark fantasy map in the style of Duolingo.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Serif+SC:wght@600;800&display=swap');
-:root{--bg:#0c1220;--panel:#151e30;--panel2:#22334b;--line:#2b3b55;--text:#f4f1e9;--muted:#a5b1c3;--gold:#f2bd61;--primary-dark:#9c4a35;--red:#ed7770;--green:#73d6a0;--blue:#8eb8ff;--purple:#c084fc;--glow-a:#3a5585;--glow-b:#5a3a3066;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root{--bg:#0c1220;--panel:#151e30;--panel2:#22334b;--line:#2b3b55;--text:#f4f1e9;--muted:#a5b1c3;--gold:#f2bd61;--primary:#f2bd61;--primary-dark:#9c4a35;--red:#ed7770;--green:#73d6a0;--blue:#8eb8ff;--purple:#c084fc;--glow-a:#3a5585;--glow-b:#5a3a3066;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 html,body{margin:0;height:100%;color:var(--text);font-family:'DM Sans',system-ui,sans-serif;overscroll-behavior:none}
@@ -324,6 +324,7 @@ function applyTheme() {
     '--text': theme.text,
     '--muted': theme.muted,
     '--gold': theme.primary,
+    '--primary': theme.primary,
     '--primary-dark': theme.primaryDark,
     '--green': theme.accent,
     '--red': theme.danger,
