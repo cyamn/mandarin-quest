@@ -1,4 +1,5 @@
-window.Q_CONTENT = (() => {
+window.Q_CONTENT_PACKS = window.Q_CONTENT_PACKS || {};
+window.Q_CONTENT_PACKS.zh = (() => {
 function q(type, hanzi, pinyin, translation, opts, correct, explain) { return { type, hanzi, pinyin, translation, opts, correct, explain }; }
 const regions = [
   // === HSK 1 (ri: 0) ===
@@ -397,5 +398,19 @@ const EXTRA = [
 ];
 
 
-  return { language: 'zh-CN', languageName: 'Chinese', ttsLang: 'zh-CN', regions, mapNodes, EXTRA, q };
+const achievementDefs = [
+  { id: 'first', icon: 'sprout', label: 'First step', check: s => s.completed.length >= 1 },
+  { id: 'q10', icon: 'lantern', label: '10 quests', check: s => s.completed.length >= 10 },
+  { id: 'q20', icon: 'book', label: '20 quests', check: s => s.completed.length >= 20 },
+  { id: 'q30', icon: 'mountain', label: '30 quests', check: s => s.completed.length >= 30 },
+  { id: 'q40', icon: 'wave', label: '40 quests', check: s => s.completed.length >= 40 },
+  { id: 'all48', icon: 'gate', label: 'HSK 6 sage', check: s => s.completed.length >= 48 },
+  { id: 'streak5', icon: 'bolt', label: '5 in a row', check: s => s.bestStreak >= 5 },
+  { id: 'perfect', icon: 'trophy', label: 'Perfection', check: s => s.perfects >= 1 },
+  { id: 'days3', icon: 'flame', label: '3-day streak', check: s => s.dayStreak >= 3 }
+];
+
+const tierColors = { "HSK 1": "#73d6a0", "HSK 2": "#f2bd61", "HSK 3": "#93c5fd", "HSK 4": "#7dd3fc", "HSK 5": "#f9a8d4", "HSK 6": "#c084fc" };
+
+  return { id: 'zh', language: 'zh-CN', languageName: 'Chinese', ttsLang: 'zh-CN', testText: '你好，欢迎来到中文冒险！', regions, mapNodes, EXTRA, q, achievements: achievementDefs, tierColors };
 })();

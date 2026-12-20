@@ -184,7 +184,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div class="pre" id="pre" onclick="if(event.target===this)closePre()"><div class="pre-in" id="preIn"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="./content.js"></script>
+<script src="./content/zh.js"></script>
+<script src="./content/de.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const P = {
@@ -214,28 +215,24 @@ const P = {
 };
 const ic = (n, c = '') => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ''}</svg>`;
 
-const content = window.Q_CONTENT;
+let requestedLanguage = 'zh';
+try {
+  requestedLanguage = new URLSearchParams(location.search).get('lang') || localStorage.getItem('mq-language') || 'zh';
+} catch (e) {}
+const languageId = window.Q_CONTENT_PACKS[requestedLanguage] ? requestedLanguage : 'zh';
+const content = window.Q_CONTENT_PACKS[languageId];
 const { regions, mapNodes, EXTRA, q } = content;
 const ttsLang = content.ttsLang || 'zh-CN';
 const languageName = content.languageName || 'target language';
+const saveKey = `mq-save-v6-${languageId}`;
 
-const achievementDefs = [
-  { id: 'first', icon: 'sprout', label: 'First step', check: s => s.completed.length >= 1 },
-  { id: 'q10', icon: 'lantern', label: '10 quests', check: s => s.completed.length >= 10 },
-  { id: 'q20', icon: 'book', label: '20 quests', check: s => s.completed.length >= 20 },
-  { id: 'q30', icon: 'mountain', label: '30 quests', check: s => s.completed.length >= 30 },
-  { id: 'q40', icon: 'wave', label: '40 quests', check: s => s.completed.length >= 40 },
-  { id: 'all48', icon: 'gate', label: 'HSK 6 sage', check: s => s.completed.length >= 48 },
-  { id: 'streak5', icon: 'bolt', label: '5 in a row', check: s => s.bestStreak >= 5 },
-  { id: 'perfect', icon: 'trophy', label: 'Perfection', check: s => s.perfects >= 1 },
-  { id: 'days3', icon: 'flame', label: '3-day streak', check: s => s.dayStreak >= 3 }
-];
-
-const tierColors = { "HSK 1": "#73d6a0", "HSK 2": "#f2bd61", "HSK 3": "#93c5fd", "HSK 4": "#7dd3fc", "HSK 5": "#f9a8d4", "HSK 6": "#c084fc" };
+const achievementDefs = content.achievements || [];
+const tierColors = content.tierColors || {};
+const tierColor = tier => tierColors[tier] || '#f2bd61';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 (function () {
-  const kind = a => a[3] === 'i' ? 'i' : /[。？！]/.test(a[0]) ? 's' : 'v';
+  const kind = a => a[3] === 'i' ? 'i' : /[。？！.!?]/.test(a[0]) ? 's' : 'v';
   const all = [], tp = EXTRA.map(() => []);
   EXTRA.forEach((qs, ri) => qs.forEach(qd => qd[3].forEach(a => { tp[ri].push(a); all.push(a); })));
   EXTRA.forEach((qs, ri) => qs.forEach(qd => regions[ri].quests.push({ title: qd[0], desc: qd[2], icon: qd[1], items: qd[3].map(a => {
@@ -250,13 +247,24 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
   }));
 })();
 
+regions.forEach(region => region.quests.forEach(quest => {
+  quest.items = quest.items.map(item => ({
+    ...item,
+    hanzi: item.hanzi ?? item.text ?? '',
+    pinyin: item.pinyin ?? item.secondary ?? ''
+  }));
+}));
+
 const dayKey = d => d.toLocaleDateString('sv');
 const todayKey = () => dayKey(new Date());
 const defaults = { xp: 0, coins: 0, streak: 0, bestStreak: 0, perfects: 0, hearts: 5, completed: [], missed: [], unlockedAch: [],
   skills: { Vocabulary: 0, Reading: 0, Grammar: 0, Conversation: 0, Listening: 0 }, dailyDate: "", showPinyin: true, sfx: true, freePlay: false,
   dayStreak: 0, lastDay: "", stars: {}, autoSpeak: true, haptics: true, listenQ: true, audioMode: 'auto' };
 let save;
-try { save = { ...defaults, ...JSON.parse(localStorage.getItem('mq-save-v6') || '{}') }; } catch (e) { save = { ...defaults }; }
+try {
+  const legacy = languageId === 'zh' ? localStorage.getItem('mq-save-v6') : null;
+  save = { ...defaults, ...JSON.parse(localStorage.getItem(saveKey) || legacy || '{}') };
+} catch (e) { save = { ...defaults }; }
 save.skills = { ...defaults.skills, ...save.skills };
 ['missed', 'unlockedAch', 'completed'].forEach(k => { if (!Array.isArray(save[k])) save[k] = []; });
 if (typeof save.stars !== 'object' || !save.stars) save.stars = {};
@@ -269,7 +277,7 @@ const lvl = () => 1 + Math.floor(save.xp / 100);
 const nodeUnlocked = n => save.freePlay || save.completed.length >= n.req;
 const nodeDone = n => save.completed.includes(`${n.ri}-${n.qi}`);
 const nextNode = () => mapNodes.find(n => !nodeDone(n) && nodeUnlocked(n));
-function persist() { try { localStorage.setItem('mq-save-v6', JSON.stringify(save)); } catch (e) {} }
+function persist() { try { localStorage.setItem(saveKey, JSON.stringify(save)); } catch (e) {} }
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2600); }
 function buzz(p) { if (save.haptics && navigator.vibrate) navigator.vibrate(p); }
 
@@ -463,6 +471,11 @@ function hud() {
   $('tabs').innerHTML = tabs.map(([id, gi, nm]) => `<button class="tab ${tab === id ? 'on' : ''}" onclick="go('${id}')"><span>${ic(gi)}</span>${nm}${id === 'review' && save.missed.length ? `<em>${save.missed.length}</em>` : ''}</button>`).join('');
 }
 function go(t) { tab = t; render(); scrollTo(0, 0); }
+function switchLanguage(id) {
+  if (!window.Q_CONTENT_PACKS[id]) return;
+  try { localStorage.setItem('mq-language', id); } catch (e) {}
+  location.search = `?lang=${encodeURIComponent(id)}`;
+}
 function render() { hud(); $('view').innerHTML = tab === 'home' ? viewHome() : tab === 'review' ? viewReview() : viewMe(); }
 
 function viewHome() {
@@ -475,14 +488,14 @@ function viewHome() {
   [...new Set(mapNodes.map(n => n.tier))].forEach((t, ti) => {
     const ns = mapNodes.filter(n => n.tier === t);
     if (ti) h += `<div class="sea"><svg viewBox="0 0 300 90"><path d="M150 0V90"/></svg></div>`;
-    h += `<section class="island" style="--c:${tierColors[t]}"><div class="tier">${ns[0].region}</div>`;
+    h += `<section class="island" style="--c:${tierColor(t)}"><div class="tier">${ns[0].region}</div>`;
     ns.forEach((n, i) => {
       const off = OFF[i % 5], nn = ns[i + 1], noff = OFF[(i + 1) % 5];
       const done = nodeDone(n), open = nodeUnlocked(n), isNext = nx === n, st = save.stars[`${n.ri}-${n.qi}`] || 0;
       const trail = nn ? `<svg class="trail ${done ? 'lit' : ''}" viewBox="0 0 300 140"><path class="gl" d="M${150 + off} 84C${150 + off} 112 ${150 + noff} 108 ${150 + noff} 136"/><path d="M${150 + off} 84C${150 + off} 112 ${150 + noff} 108 ${150 + noff} 136"/></svg>` : '';
       const side = off > 0 ? `right:calc(50% - ${off - 52}px);text-align:right` : `left:calc(50% + ${off + 52}px);text-align:left`;
       h += `<div class="stop ${open ? '' : 'lk'}">${trail}
-      <div class="nw" style="transform:translateX(${off}px)"><button class="node ${open ? '' : 'lock'} ${isNext ? 'next' : ''}" style="--c:${tierColors[n.tier]}" aria-label="${n.name}" onclick="tapNode(${mapNodes.indexOf(n)})">${open ? n.icon : ic('lock')}${isNext ? '<span class="start">START</span>' : ''}</button></div>
+      <div class="nw" style="transform:translateX(${off}px)"><button class="node ${open ? '' : 'lock'} ${isNext ? 'next' : ''}" style="--c:${tierColor(n.tier)}" aria-label="${n.name}" onclick="tapNode(${mapNodes.indexOf(n)})">${open ? n.icon : ic('lock')}${isNext ? '<span class="start">START</span>' : ''}</button></div>
       <div class="lab" style="${side}"><div class="nm">${n.name}</div><div class="stars">${done ? [0, 1, 2].map(k => ic('star', k < st ? 'f' : '')).join('') : ''}</div></div></div>`;
     });
     h += '</section>';
@@ -500,7 +513,7 @@ function preview(n) {
   items.forEach(it => { const l = TYPE_LBL[it.type] || it.type; cnt[l] = (cnt[l] || 0) + 1; });
   const words = items.filter(it => ['Vocabulary', 'Idiom (成语)', 'Meaning'].includes(it.type)).slice(0, 6);
   const st = save.stars[`${n.ri}-${n.qi}`] || 0;
-  $('preIn').innerHTML = `<div class="pre-h" style="--c:${tierColors[n.tier]}"><div class="em">${n.icon}</div><div><strong>${n.name}</strong><div class="muted">${n.region}</div></div></div>
+  $('preIn').innerHTML = `<div class="pre-h" style="--c:${tierColor(n.tier)}"><div class="em">${n.icon}</div><div><strong>${n.name}</strong><div class="muted">${n.region}</div></div></div>
   <h5>What you’ll learn</h5><div class="muted" style="font-size:15px;color:var(--text)">${n.desc}</div>
   ${words.length ? `<h5>A taste of what’s inside</h5>${words.map(w => `<div class="pw"><span class="zh">${w.hanzi}</span><small>${w.translation}</small></div>`).join('')}` : ''}
   <h5>10 mixed questions · a fresh mix every play</h5>
@@ -520,7 +533,8 @@ function setAudioMode(m) { save.audioMode = m; persist(); render(); toast(`Audio
 function viewMe() {
   const l = lvl(), rank = l >= 8 ? 'Mythic' : l >= 5 ? 'Legendary' : l >= 3 ? 'Epic' : 'Rare';
   const am = save.audioMode || 'auto';
-  return `<div class="card"><div class="hero"><div class="big" style="filter:drop-shadow(0 0 12px ${l >= 8 ? '#c084fc' : l >= 5 ? '#f2bd61' : l >= 3 ? '#60a5fa' : '#3eb489'})">${l >= 5 ? '🐉' : '🐲'}</div><div><strong>Longlong · 龙龙 <span class="muted">${rank}</span></strong><div class="muted">Level ${l} · ${save.xp} XP · best combo ${save.bestStreak}</div></div></div></div>
+  return `<div class="card"><h3>Language</h3><div class="seg">${Object.entries(window.Q_CONTENT_PACKS).map(([id, pack]) => `<button class="${id === languageId ? 'on' : ''}" onclick="switchLanguage('${id}')">${pack.languageName}</button>`).join('')}</div><div class="muted">Each language keeps separate progress.</div></div>
+  <div class="card"><div class="hero"><div class="big" style="filter:drop-shadow(0 0 12px ${l >= 8 ? '#c084fc' : l >= 5 ? '#f2bd61' : l >= 3 ? '#60a5fa' : '#3eb489'})">${l >= 5 ? '🐉' : '🐲'}</div><div><strong>Longlong · 龙龙 <span class="muted">${rank}</span></strong><div class="muted">Level ${l} · ${save.xp} XP · best combo ${save.bestStreak}</div></div></div></div>
   <div class="card"><h3>Badges ${save.unlockedAch.length}/${achievementDefs.length}</h3><div class="badges">${achievementDefs.map(a => `<div class="ach ${save.unlockedAch.includes(a.id) ? 'on' : ''}">${ic(a.icon)}${a.label}</div>`).join('')}</div></div>
   <div class="card"><h3>Skills</h3>${Object.entries(save.skills).map(([k, v]) => `<div class="skill"><div><span>${k}</span><span class="muted">${Math.min(100, v)}%</span></div><div class="bar"><i style="width:${Math.min(100, v)}%"></i></div></div>`).join('')}</div>
   <div class="card"><h3>Audio Engine</h3>
@@ -530,14 +544,17 @@ function viewMe() {
       <button class="${am === 'online' ? 'on' : ''}" onclick="setAudioMode('online')">Online Audio</button>
       <button class="${am === 'browser' ? 'on' : ''}" onclick="setAudioMode('browser')">Browser Voice</button>
     </div>
-    <button class="go ghost" style="padding:11px 14px;font-size:14px" onclick="speak('你好，欢迎来到中文冒险！', 0.85)">${ic('spk')} Test Audio (你好)</button>
+    <button class="go ghost" style="padding:11px 14px;font-size:14px" onclick="speak(content.testText || 'Hello', 0.85)">${ic('spk')} Test Audio</button>
   </div>
   <div class="card"><h3>Settings</h3>${setRow('showPinyin', '拼音 Show pinyin')}${setRow('autoSpeak', ' Read questions aloud')}${setRow('listenQ', 'Listening questions')}${setRow('sfx', ' Sound effects')}${setRow('haptics', ' Vibration')}${setRow('freePlay', ' Free play (unlock all)')}
   <button class="set" onclick="resetAll()"><span style="color:var(--red)">${resetArm ? 'Tap again to erase everything' : 'Reset progress'}</span></button></div>`;
 }
 function resetAll() {
   if (!resetArm) { resetArm = true; render(); setTimeout(() => { resetArm = false; if (tab === 'me') render(); }, 3500); return; }
-  try { localStorage.removeItem('mq-save-v6'); } catch (e) {}
+  try {
+    localStorage.removeItem(saveKey);
+    if (languageId === 'zh') localStorage.removeItem('mq-save-v6');
+  } catch (e) {}
   save = { ...defaults, skills: { ...defaults.skills }, completed: [], missed: [], unlockedAch: [], stars: {} }; resetArm = false; render(); toast('Progress reset.');
 }
 
@@ -558,7 +575,7 @@ function muteListen() {
   if (S.i >= S.items.length) finish(); else ask();
 }
 const sayOf = it => it.say === undefined ? it.hanzi : it.say;
-const WORDY = ['Vocabulary', 'Idiom (成语)', 'Meaning'], isS = x => x.type === 'Meaning' || /[。？！]/.test(x.hanzi);
+const WORDY = ['Vocabulary', 'Idiom (成语)', 'Meaning'], isS = x => x.type === 'Meaning' || /[。？！.!?]/.test(x.hanzi);
 const RAWP = ri => regions[ri].quests.flatMap(qq => qq.items).filter(x => WORDY.includes(x.type));
 function variants(it) {
   const out = [it], mk = (ex, o, c) => { const s = shuffle(o); return { ...it, ...ex, opts: s, correct: s.indexOf(c) }; };
