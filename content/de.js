@@ -200,6 +200,19 @@ window.Q_CONTENT_PACKS.de = (() => {
               'Many one-syllable neuter nouns form plurals with umlaut + -er (Haus → Häuser).'
             )
           ]
+        },
+        {
+          title: 'Conjugation Lab',
+          desc: 'Present-tense verbs with sein, haben, gehen, and kommen',
+          icon: '🔀',
+          items: [
+            q('Conjugation', 'Ich ___ (sein) müde.', 'sein · present tense', 'I am tired.', ['bin', 'ist', 'sind', 'seid'], 0, 'Ich bin = I am. The verb sein changes with the subject.'),
+            q('Conjugation', 'Du ___ (haben) Zeit.', 'haben · present tense', 'You have time.', ['hast', 'hat', 'haben', 'habt'], 0, 'Du hast = you have. Use hast with du.'),
+            q('Conjugation', 'Er ___ (gehen) nach Hause.', 'gehen · present tense', 'He is going home.', ['geht', 'gehst', 'gehen', 'geht ihr'], 0, 'Er geht = he goes. The ending is -t for er/sie/es.'),
+            q('Conjugation', 'Wir ___ (sein) schön.', 'sein · present tense', 'We are beautiful.', ['sind', 'seid', 'bin', 'ist'], 0, 'Wir sind = we are. Use sind with wir.'),
+            q('Conjugation', 'Ihr ___ (haben) Hunger.', 'haben · present tense', 'You all are hungry.', ['habt', 'haben', 'hast', 'hat'], 0, 'Ihr habt = you all have. Use habt with ihr.'),
+            q('Conjugation', 'Sie ___ (kommen) morgen.', 'kommen · present tense', 'They are coming tomorrow.', ['kommen', 'kommst', 'kommt', 'komm'], 0, 'Sie kommen = they are coming. Use kommen with sie plural.')
+          ]
         }
       ]
     },
@@ -1133,10 +1146,41 @@ window.Q_CONTENT_PACKS.de = (() => {
     C2: '#e5a93c'
   };
 
+  const theme = {
+    name: 'Alpine Owl',
+    background: '#101b18',
+    panel: '#182a24',
+    panelAlt: '#29483a',
+    line: '#36534a',
+    text: '#f4f1e9',
+    muted: '#b4c8bd',
+    primary: '#e5a93c',
+    primaryDark: '#6b4b2a',
+    accent: '#8fd3a8',
+    danger: '#f27979',
+    secondary: '#8eb8ff',
+    glowA: '#285c4a',
+    glowB: '#6b3f3066',
+    mascot: '🦉',
+    mascotEvolved: '🦉',
+    mascotName: 'Otto',
+    mascotSubtitle: 'Alpen-Eule',
+    mascotTitle: 'Alpine Owl',
+    mascotLevels: [
+      { name: 'Cub', min: 0 },
+      { name: 'Trailblazer', min: 20 },
+      { name: 'Summit Guide', min: 45 },
+      { name: 'Alpine Guardian', min: 70 },
+      { name: 'Legend', min: 90 }
+    ]
+  };
+  const learning = { minutesPerQuest: 25, questsPerWeek: 3 };
+
   return {
     id: 'de',
     language: 'de-DE',
     languageName: 'German',
+    appTitle: 'German Quest: A1 to C2',
     ttsLang: 'de-DE',
     testText: 'Hallo, willkommen zu German Quest!',
     regions,
@@ -1144,6 +1188,8 @@ window.Q_CONTENT_PACKS.de = (() => {
     EXTRA,
     q,
     achievements,
-    tierColors
+    tierColors,
+    theme,
+    learning
   };
 })();
