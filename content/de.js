@@ -10,6 +10,47 @@ window.Q_CONTENT_PACKS.de = (() => {
     explain
   });
 
+  const conjugationItems = [
+    ["Ich ___ (sein) müde.", "sein · present tense", "I am tired.", ["bin", "ist", "sind", "seid"], 0, "Ich bin = I am. The verb sein changes with the subject."],
+    ["Du ___ (haben) Zeit.", "haben · present tense", "You have time.", ["hast", "hat", "haben", "habt"], 0, "Du hast = you have. Use hast with du."],
+    ["Er ___ (gehen) nach Hause.", "gehen · present tense", "He is going home.", ["geht", "gehst", "gehen", "geht ihr"], 0, "Er geht = he goes. The ending is -t for er/sie/es."],
+    ["Wir ___ (sein) schön.", "sein · present tense", "We are beautiful.", ["sind", "seid", "bin", "ist"], 0, "Wir sind = we are. Use sind with wir."],
+    ["Ihr ___ (haben) Hunger.", "haben · present tense", "You all are hungry.", ["habt", "haben", "hast", "hat"], 0, "Ihr habt = you all have. Use habt with ihr."],
+    ["Sie ___ (kommen) morgen.", "kommen · present tense", "They are coming tomorrow.", ["kommen", "kommst", "kommt", "komm"], 0, "Sie kommen = they are coming. Use kommen with sie plural."],
+    ["Ich ___ (machen) die Hausaufgaben.", "machen · present tense", "I do my homework.", ["mache", "machst", "macht", "machen"], 0, "Ich mache = I do. Regular verbs take -e with ich."],
+    ["Du ___ (lernen) Deutsch.", "lernen · present tense", "You learn German.", ["lerne", "lernst", "lernt", "lernen"], 0, "Du lernst = you learn. Use -st with du."],
+    ["Er ___ (arbeiten) heute.", "arbeiten · present tense", "He works today.", ["arbeite", "arbeitet", "arbeiten", "arbeitet ihr"], 0, "Er arbeitet = he works. Verbs ending in -t add -et."],
+    ["Wir ___ (spielen) Fußball.", "spielen · present tense", "We play football.", ["spielen", "spielt", "spielst", "spiel"], 0, "Wir spielen = we play. Use the infinitive form with wir."],
+    ["Ihr ___ (wohnen) in Berlin.", "wohnen · present tense", "You all live in Berlin.", ["wohnt", "wohne", "wohnen", "wohnst"], 0, "Ihr wohnt = you all live. Use -t with ihr."],
+    ["Sie ___ (trinken) Wasser.", "trinken · present tense", "They drink water.", ["trinken", "trinkst", "trinkt", "trink"], 0, "Sie trinken = they drink. Use trinken with sie plural."],
+    ["Ich ___ (essen) ein Brot.", "essen · present tense", "I eat bread.", ["esse", "isst", "isst du", "essen"], 0, "Ich esse = I eat. Essen changes to isst with er/sie/es."],
+    ["Du ___ (fahren) mit dem Bus.", "fahren · present tense", "You travel by bus.", ["fährst", "fährt", "fahren", "fahrt"], 0, "Du fährst = you travel. Fahren has an umlaut with du/er."],
+    ["Er ___ (lesen) ein Buch.", "lesen · present tense", "He reads a book.", ["liest", "liest du", "lesen", "liest ihr"], 0, "Er liest = he reads. Lesen changes to liest with er/sie/es."],
+    ["Sie ___ (schlafen) schon.", "schlafen · present tense", "They are already sleeping.", ["schlafen", "schläft", "schläfst", "schlaft"], 0, "Sie schlafen = they sleep. Use schlafen with sie plural."],
+    ["Ich ___ (sehen) den Bahnhof.", "sehen · present tense", "I see the train station.", ["sehe", "sieht", "sehen", "seht"], 0, "Ich sehe = I see. Sehen takes -e with ich."],
+    ["Du ___ (geben) mir das Buch.", "geben · present tense", "You give me the book.", ["gibst", "gibt", "geben", "gebt"], 0, "Du gibst = you give. Geben changes to gib with du/er."],
+    ["Er ___ (nehmen) den Zug.", "nehmen · present tense", "He takes the train.", ["nimmt", "nimmst", "nehmen", "nehmt"], 0, "Er nimmt = he takes. Nehmen changes to nimmt with er/sie/es."],
+    ["Wir ___ (sprechen) Deutsch.", "sprechen · present tense", "We speak German.", ["sprechen", "spricht", "sprichst", "sprecht"], 0, "Wir sprechen = we speak. Use sprechen with wir."],
+    ["Ihr ___ (helfen) mir.", "helfen · present tense", "You all help me.", ["helft", "helfen", "hilfst", "hilft"], 0, "Ihr helft = you all help. Helfen takes -t with ihr."],
+    ["Ich ___ (werden) müde.", "werden · present tense", "I am becoming tired.", ["werde", "wirst", "wird", "werden"], 0, "Ich werde = I am becoming. Werden is irregular."],
+    ["Du ___ (müssen) jetzt gehen.", "müssen · modal verb", "You have to go now.", ["musst", "muss", "müssen", "müsst"], 0, "Du musst = you have to. Müssen changes to muss with du."],
+    ["Er ___ (können) gut schwimmen.", "können · modal verb", "He can swim well.", ["kann", "kannst", "können", "könnt"], 0, "Er kann = he can. Können changes to kann with er/sie/es."],
+    ["Sie ___ (wollen) nach Hause gehen.", "wollen · modal verb", "They want to go home.", ["wollen", "will", "willst", "wollt"], 0, "Sie wollen = they want. Use wollen with sie plural."],
+    ["Ich ___ (dürfen) hier parken?", "dürfen · modal verb", "May I park here?", ["darf", "darfst", "dürfen", "dürft"], 0, "Ich darf = I may. Dürfen changes to darf with ich/er."],
+    ["Gestern ___ ich ins Kino gegangen.", "gehen · perfect tense", "I went to the cinema yesterday.", ["bin", "ist", "sind", "seid"], 0, "Gestern bin ich ... gegangen. Gehen uses sein in the perfect tense."],
+    ["Wir ___ gestern einen Film gesehen.", "sehen · perfect tense", "We saw a film yesterday.", ["haben", "hat", "hast", "habt"], 0, "Wir haben ... gesehen. Sehen uses haben in the perfect tense."],
+    ["Er ___ gestern krank.", "sein · simple past", "He was sick yesterday.", ["war", "waren", "wart", "wart ihr"], 0, "Er war = he was. Sein has irregular simple-past forms."],
+    ["Sie ___ gestern spät.", "kommen · simple past", "They came late yesterday.", ["kam", "kamen", "kommst", "kommt"], 0, "Sie kam = she/he came. Kommen has the simple-past form kam."],
+    ["Ich ___ den Film.", "sehen · simple past", "I saw the film.", ["sah", "sahst", "sahen", "saht"], 0, "Ich sah = I saw. Sehen has the simple-past form sah."],
+    ["Du ___ einen Apfel.", "essen · simple past", "You ate an apple.", ["aß", "isst", "aßen", "aßt"], 0, "Du aß = you ate. Essen has the simple-past form aß."],
+    ["Wir ___ ein Buch.", "lesen · simple past", "We read a book.", ["lasen", "las", "lest", "lasst"], 0, "Wir lasen = we read. Lesen has the simple-past form lasen."],
+    ["Ich ___ morgen nach Berlin gehen.", "werden · future tense", "I am going to Berlin tomorrow.", ["werde", "wirst", "wird", "werden"], 0, "Ich werde ... gehen. Werden + infinitive expresses the future."],
+    ["Du ___ morgen Zeit haben?", "haben · future tense", "Will you have time tomorrow?", ["wirst", "wird", "werden", "werdet"], 0, "Du wirst ... haben. Use wirst with du in the future tense."],
+    ["Ich ___ mich die Hände.", "sich waschen · reflexive verb", "I wash my hands.", ["wasche", "wäscht", "wäscht du", "waschen"], 0, "Ich wasche mich = I wash myself. Reflexive verbs use mich with ich."],
+    ["Du ___ früh auf.", "aufstehen · separable verb", "You get up early.", ["stehst", "steht", "stehen", "steht ihr"], 0, "Du stehst früh auf. Aufstehen is separable: stehst ... auf."],
+    ["Er ___ mich an.", "anrufen · separable verb", "He calls me.", ["ruft", "rufst", "rufen", "ruft ihr"], 0, "Er ruft mich an. Anrufen is separable: ruft ... an."]
+  ].map(([text, secondary, translation, opts, correct, explain]) => q('Conjugation', text, secondary, translation, opts, correct, explain));
+
   const regions = [
     // =========================================================================
     // A1 · GERMAN BASICS
@@ -205,14 +246,8 @@ window.Q_CONTENT_PACKS.de = (() => {
           title: 'Conjugation Lab',
           desc: 'Present-tense verbs with sein, haben, gehen, and kommen',
           icon: '🔀',
-          items: [
-            q('Conjugation', 'Ich ___ (sein) müde.', 'sein · present tense', 'I am tired.', ['bin', 'ist', 'sind', 'seid'], 0, 'Ich bin = I am. The verb sein changes with the subject.'),
-            q('Conjugation', 'Du ___ (haben) Zeit.', 'haben · present tense', 'You have time.', ['hast', 'hat', 'haben', 'habt'], 0, 'Du hast = you have. Use hast with du.'),
-            q('Conjugation', 'Er ___ (gehen) nach Hause.', 'gehen · present tense', 'He is going home.', ['geht', 'gehst', 'gehen', 'geht ihr'], 0, 'Er geht = he goes. The ending is -t for er/sie/es.'),
-            q('Conjugation', 'Wir ___ (sein) schön.', 'sein · present tense', 'We are beautiful.', ['sind', 'seid', 'bin', 'ist'], 0, 'Wir sind = we are. Use sind with wir.'),
-            q('Conjugation', 'Ihr ___ (haben) Hunger.', 'haben · present tense', 'You all are hungry.', ['habt', 'haben', 'hast', 'hat'], 0, 'Ihr habt = you all have. Use habt with ihr.'),
-            q('Conjugation', 'Sie ___ (kommen) morgen.', 'kommen · present tense', 'They are coming tomorrow.', ['kommen', 'kommst', 'kommt', 'komm'], 0, 'Sie kommen = they are coming. Use kommen with sie plural.')
-          ]
+          sessionSize: 12,
+          items: conjugationItems,
         }
       ]
     },

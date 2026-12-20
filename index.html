@@ -631,14 +631,14 @@ function tapNode(i) {
 }
 const TYPE_LBL = { 'Vocabulary': 'Vocabulary', 'Meaning': 'Sentence meaning', 'Idiom (成语)': 'Idioms 成语', 'Idiom': 'Idioms', 'Complete the sentence': 'Fill the gap', 'Word order': 'Word order', 'Build the sentence': 'Word order', 'Reading': 'Reading', 'Conversation': 'Replies', 'Grammar': 'Grammar', 'Pragmatics': 'Pragmatics', 'Conjugation': 'Conjugation' };
 function preview(n) {
-  const items = regions[n.ri].quests[n.qi].items, cnt = {};
+  const quest = regions[n.ri].quests[n.qi], items = quest.items, cnt = {}, sessionSize = quest.sessionSize || Math.max(10, items.length);
   items.forEach(it => { const l = TYPE_LBL[it.type] || it.type; cnt[l] = (cnt[l] || 0) + 1; });
   const words = items.filter(it => ['Vocabulary', 'Idiom (成语)', 'Meaning'].includes(it.type)).slice(0, 6);
   const st = save.stars[`${n.ri}-${n.qi}`] || 0;
   $('preIn').innerHTML = `<div class="pre-h" style="--c:${tierColor(n.tier)}"><div class="em">${n.icon}</div><div><strong>${n.name}</strong><div class="muted">${n.region}</div></div></div>
   <h5>What you’ll learn</h5><div class="muted" style="font-size:15px;color:var(--text)">${n.desc}</div>
   ${words.length ? `<h5>A taste of what’s inside</h5>${words.map(w => `<div class="pw"><span class="zh">${w.hanzi}</span><small>${w.translation}</small></div>`).join('')}` : ''}
-  <h5>10 mixed questions · a fresh mix every play</h5>
+  <h5>${sessionSize} mixed questions · a fresh mix every play</h5>
   <div class="chips">${Object.entries(cnt).map(([k, v]) => `<span>${k} × ${v}</span>`).join('')}</div>
   <button class="go" onclick="closePre();startQuest(${n.ri},${n.qi})">${nodeDone(n) ? 'Play again' + (st ? ' · best ' + st + '/3 stars' : '') : 'Start quest'}</button>
   <button class="go ghost" style="margin-top:10px" onclick="closePre()">Not now</button>`;
@@ -755,7 +755,11 @@ function startPractice(daily) {
   const src = (done.length ? done : [mapNodes[0]]).flatMap(n => regions[n.ri].quests[n.qi].items.map((x, oi) => build(x, n.ri, n.qi, oi)));
   begin(compose(src, 10), true, 0, 0, daily ? 'Daily challenge done' : 'Practice done'); S.daily = daily;
 }
-function startQuest(ri, qi) { const its = regions[ri].quests[qi].items.map((x, oi) => build(x, ri, qi, oi)); begin(compose(its, Math.max(10, its.length)), false, ri, qi); }
+function startQuest(ri, qi) {
+  const quest = regions[ri].quests[qi];
+  const its = quest.items.map((x, oi) => build(x, ri, qi, oi));
+  begin(compose(its, quest.sessionSize || Math.max(10, its.length)), false, ri, qi);
+}
 function startReview() { if (save.missed.length) begin(compose(save.missed.map(m => build(regions[m.ri].quests[m.qi].items[m.oi], m.ri, m.qi, m.oi)), Math.min(10, Math.max(5, save.missed.length))), true); }
 function closeQuiz() { stopAudio(); $('quiz').classList.remove('open'); $('sheet').classList.remove('show'); S = null; render(); }
 const hideTr = it => ['Meaning', 'Vocabulary', 'Idiom (成语)'].includes(it.type);
