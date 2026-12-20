@@ -680,6 +680,7 @@ const theme = {
   mascotName: 'Longlong',
   mascotSubtitle: '龙龙',
   mascotTitle: 'Jade Dragon',
+  mascotColors: ['#f2bd61', '#73d6a0'],
   mascotLevels: [
     { name: 'Hatchling', min: 0 },
     { name: 'Explorer', min: 20 },
