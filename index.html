@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .q-body.pad{padding-bottom:250px}
 .type{color:var(--gold);font-weight:800;font-size:13px}
 .combo{float:right;background:#3b2b2b;border:1px solid #6b573c;color:var(--gold);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800;animation:pop .3s}
-@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.2)}100{transform:scale(1)}}
 .hanzi{font-family:'Noto Serif SC',serif;font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1.3;margin:14px 0 4px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .say{background:#22334b;border-radius:50%;width:52px;height:52px;font-size:24px;flex-shrink:0;box-shadow:0 3px 0 #0a1020;display:grid;place-items:center;transition:transform .12s,background .2s}
 .say.speaking{background:var(--gold);color:#281b17;animation:spkPulse .85s ease-in-out infinite}
@@ -186,6 +186,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 <script src="./content/zh.js"></script>
 <script src="./content/de.js"></script>
+<script src="./content/fr.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const P = {
