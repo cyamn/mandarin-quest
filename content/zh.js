@@ -660,5 +660,34 @@ const tierColors = {
   "HSK 9": "#f87171"
 };
 
-  return { id: 'zh', language: 'zh-CN', languageName: 'Chinese', ttsLang: 'zh-CN', testText: '你好，欢迎来到中文学习！', regions, mapNodes, EXTRA, q, achievements: achievementDefs, tierColors };
+const theme = {
+  name: 'Jade Dragon',
+  background: '#0c1220',
+  panel: '#151e30',
+  panelAlt: '#22334b',
+  line: '#2b3b55',
+  text: '#f4f1e9',
+  muted: '#a5b1c3',
+  primary: '#f2bd61',
+  primaryDark: '#9c4a35',
+  accent: '#73d6a0',
+  danger: '#ed7770',
+  secondary: '#8eb8ff',
+  glowA: '#3a5585',
+  glowB: '#5a3a3066',
+  mascot: '🐲',
+  mascotEvolved: '🐉',
+  mascotName: 'Longlong',
+  mascotSubtitle: '龙龙',
+  mascotTitle: 'Jade Dragon',
+  mascotLevels: [
+    { name: 'Hatchling', min: 0 },
+    { name: 'Explorer', min: 20 },
+    { name: 'Adventurer', min: 45 },
+    { name: 'Guardian', min: 70 },
+    { name: 'Legend', min: 90 }
+  ]
+};
+const learning = { minutesPerQuest: 20, questsPerWeek: 4 };
+  return { id: 'zh', language: 'zh-CN', languageName: 'Chinese', ttsLang: 'zh-CN', testText: '你好，欢迎来到中文学习！', appTitle: 'Mandarin Quest: HSK 1 to 9', regions, mapNodes, EXTRA, q, achievements: achievementDefs, tierColors, theme, learning };
 })();

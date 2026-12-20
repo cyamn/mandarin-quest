@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mandarin-quest-v3';
+const CACHE_NAME = 'mandarin-quest-v5';
 const ROOT_URL = new URL('./', self.registration.scope).href;
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 const APP_SHELL = ['./', './index.html', './content/zh.js', './content/de.js', './manifest.json', './icon-192.png', './icon-512.png'];

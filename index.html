@@ -10,32 +10,32 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mandarin Quest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Mandarin Quest: HSK 1 to 6</title>
+<title>Mandarin Quest: HSK 1 to 9</title>
 <meta name="claude:search" content="Mandarin Quest is a mobile-friendly game for learning Chinese from HSK 1 to HSK 6. You tap through a winding quest path, answer quick vocabulary, grammar and idiom questions, and earn stars, combos, XP and a daily streak. It looks like a dark fantasy map in the style of Duolingo.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Serif+SC:wght@600;800&display=swap');
-:root{--bg:#0c1220;--panel:#151e30;--line:#2b3b55;--text:#f4f1e9;--muted:#a5b1c3;--gold:#f2bd61;--red:#ed7770;--green:#73d6a0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark}
+:root{--bg:#0c1220;--panel:#151e30;--panel2:#22334b;--line:#2b3b55;--text:#f4f1e9;--muted:#a5b1c3;--gold:#f2bd61;--primary-dark:#9c4a35;--red:#ed7770;--green:#73d6a0;--blue:#8eb8ff;--purple:#c084fc;--glow-a:#3a5585;--glow-b:#5a3a3066;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 html,body{margin:0;height:100%;color:var(--text);font-family:'DM Sans',system-ui,sans-serif;overscroll-behavior:none}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 130% 55% at 50% 0%,#3a5585 0%,transparent 70%),radial-gradient(circle at 90% 105%,#5a3a3066,transparent 55%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 130% 55% at 50% 0%,var(--glow-a) 0%,transparent 70%),radial-gradient(circle at 90% 105%,var(--glow-b),transparent 55%)}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .zh{font-family:'Noto Serif SC',serif}
-.hud{position:sticky;top:0;z-index:5;padding:calc(var(--sat) + 8px) 14px 8px;background:#0c122299;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hud{position:sticky;top:0;z-index:5;padding:calc(var(--sat) + 8px) 14px 8px;background:var(--bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hud-in{max-width:520px;margin:auto;display:flex;gap:8px;align-items:center;justify-content:space-between}
-.pill{background:#172337;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.pill{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-weight:800;font-size:14px;white-space:nowrap}
 .lvl{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.lvl b{background:linear-gradient(145deg,#e7b35c,#9c4a35);color:#271a18;border-radius:12px;padding:6px 9px;font-size:13px}
-.xpbar,.bar{height:8px;border-radius:9px;background:#0d1523;overflow:hidden;flex:1}
-.xpbar i,.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d58e4f,#f4cd76);border-radius:9px;transition:width .4s}
+.lvl b{background:linear-gradient(145deg,var(--primary),var(--primary-dark));color:var(--bg);border-radius:12px;padding:6px 9px;font-size:13px}
+.xpbar,.bar{height:8px;border-radius:9px;background:var(--bg);overflow:hidden;flex:1}
+.xpbar i,.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary-dark),var(--primary));border-radius:9px;transition:width .4s}
 .view{max-width:520px;margin:auto;padding:14px 14px calc(92px + var(--sab))}
-.card{background:linear-gradient(160deg,#19253a,#121b2b);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel));border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
 .card h3{margin:0 0 6px;font-size:16px}
 .muted{color:var(--muted);font-size:13px;line-height:1.45}
-.go{background:linear-gradient(120deg,#e6b35c,#c98547);color:#281b17;font-weight:800;font-size:17px;padding:15px 20px;border-radius:16px;width:100%;box-shadow:0 4px 0 #7a4a27;transition:transform .08s}
-.go:active{transform:translateY(3px);box-shadow:0 1px 0 #7a4a27}
-.go.ghost{background:#22334b;color:var(--text);box-shadow:0 4px 0 #0a1020}
+.go{background:linear-gradient(120deg,var(--primary),var(--primary-dark));color:var(--bg);font-weight:800;font-size:17px;padding:15px 20px;border-radius:16px;width:100%;box-shadow:0 4px 0 var(--primary-dark);transition:transform .08s}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--primary-dark)}
+.go.ghost{background:var(--panel2);color:var(--text);box-shadow:0 4px 0 var(--bg)}
 .hero{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .hero .big{font-size:46px;line-height:1}
 .hero strong{font-size:19px;display:block}
@@ -44,17 +44,17 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .row{display:flex;flex-direction:column;align-items:center;margin:12px 0;position:relative}
 .node{width:78px;height:78px;border-radius:50%;font-size:34px;display:grid;place-items:center;background:var(--c);box-shadow:0 6px 0 #0006;position:relative}
 .node:active{transform:translateY(3px);box-shadow:0 3px 0 #0006}
-.node.next{background:linear-gradient(145deg,#f4cd76,#d58e4f);animation:pulse 1.6s ease-in-out infinite}
-.node.lock{background:#26334a;filter:grayscale(1);opacity:.7;font-size:26px}
-@keyframes pulse{0%,100%{box-shadow:0 6px 0 #0006,0 0 0 0 #f2bd6188}50%{box-shadow:0 6px 0 #0006,0 0 0 14px #f2bd6100}}
-.start{position:absolute;top:-14px;background:#fff;color:#281b17;font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px}
+.node.next{background:linear-gradient(145deg,var(--primary),var(--primary-dark));animation:pulse 1.6s ease-in-out infinite}
+.node.lock{background:var(--panel2);filter:grayscale(1);opacity:.7;font-size:26px}
+@keyframes pulse{0%,100%{box-shadow:0 6px 0 #0006,0 0 0 0 var(--gold)}50%{box-shadow:0 6px 0 #0006,0 0 0 14px transparent}}
+.start{position:absolute;top:-14px;background:#fff;color:var(--bg);font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px}
 .nm{font-weight:700;font-size:13px;margin-top:8px;text-align:center;max-width:170px}
 .stars{font-size:13px;letter-spacing:2px;margin-top:2px;height:16px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#0c1220f2;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 10px calc(var(--sab) + 6px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 10px calc(var(--sab) + 6px)}
 .tabs-in{max-width:520px;margin:auto;display:flex;gap:6px}
 .tab{flex:1;background:none;border-radius:14px;padding:8px 4px;font-size:11px;font-weight:700;color:var(--muted);min-height:52px;position:relative}
 .tab span{display:block;font-size:22px}
-.tab.on{background:#22334b;color:var(--gold)}
+.tab.on{background:var(--panel2);color:var(--gold)}
 .tab em{position:absolute;top:2px;right:22%;background:var(--red);color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:1px 6px}
 .set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--line);width:100%;background:none;text-align:left;font-size:15px}
 .set:first-of-type{border-top:0}
@@ -63,52 +63,52 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .set.on .sw{background:var(--green)}
 .set.on .sw:after{left:21px}
 .seg{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
-.seg button{flex:1;min-width:90px;padding:9px 10px;border-radius:12px;background:#22334b;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
-.seg button.on{background:var(--gold);color:#281b17;border-color:var(--gold)}
+.seg button{flex:1;min-width:90px;padding:9px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
 .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.ach{background:#111a2b;border:1px solid #26354d;border-radius:14px;padding:10px 4px;text-align:center;opacity:.4;filter:grayscale(1);font-size:11px}
+.ach{background:var(--panel2);border:1px solid #26354d;border-radius:14px;padding:10px 4px;text-align:center;opacity:.4;filter:grayscale(1);font-size:11px}
 .ach.on{opacity:1;filter:none;border-color:#7d6641}
 .ach span{display:block;font-size:24px}
 .skill{margin-top:12px}.skill div:first-child{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
 .skill .bar i{background:#79b9a2}
 /* quiz */
-.quiz{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% -10%,#263754 0%,var(--bg) 60%);display:none;flex-direction:column}
+.quiz{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% -10%,var(--glow-a) 0%,var(--bg) 60%);display:none;flex-direction:column}
 .quiz.open{display:flex}
 .q-top{max-width:560px;width:100%;margin:auto;display:flex;align-items:center;gap:12px;padding:calc(var(--sat) + 12px) 14px 8px}
-.x{background:#22334b;border-radius:12px;width:44px;height:44px;font-size:22px;flex-shrink:0}
+.x{background:var(--panel2);border-radius:12px;width:44px;height:44px;font-size:22px;flex-shrink:0}
 .q-top .bar{height:14px}
 .q-body{flex:1;overflow-y:auto;max-width:560px;width:100%;margin:auto;padding:6px 16px 16px}
 .q-body.pad{padding-bottom:250px}
 .type{color:var(--gold);font-weight:800;font-size:13px}
-.combo{float:right;background:#3b2b2b;border:1px solid #6b573c;color:var(--gold);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800;animation:pop .3s}
+.combo{float:right;background:#3b2b2b;border:1px solid var(--primary-dark);color:var(--gold);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800;animation:pop .3s}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 .hanzi{font-family:'Noto Serif SC',serif;font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1.3;margin:14px 0 4px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.say{background:#22334b;border-radius:50%;width:52px;height:52px;font-size:24px;flex-shrink:0;box-shadow:0 3px 0 #0a1020;display:grid;place-items:center;transition:transform .12s,background .2s}
-.say.speaking{background:var(--gold);color:#281b17;animation:spkPulse .85s ease-in-out infinite}
-@keyframes spkPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #f2bd61aa}50%{transform:scale(1.08);box-shadow:0 0 0 12px #f2bd6100}}
-.listen-panel{background:linear-gradient(155deg,#1d2d47,#121c2e);border:1px solid #3a4f70;border-radius:20px;padding:18px 14px;margin:14px 0 10px;text-align:center}
+.say{background:var(--panel2);border-radius:50%;width:52px;height:52px;font-size:24px;flex-shrink:0;box-shadow:0 3px 0 var(--bg);display:grid;place-items:center;transition:transform .12s,background .2s}
+.say.speaking{background:var(--gold);color:var(--bg);animation:spkPulse .85s ease-in-out infinite}
+@keyframes spkPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 var(--gold)}50%{transform:scale(1.08);box-shadow:0 0 0 12px transparent}}
+.listen-panel{background:linear-gradient(155deg,var(--panel),var(--panel));border:1px solid #3a4f70;border-radius:20px;padding:18px 14px;margin:14px 0 10px;text-align:center}
 .listen-btns{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
-.l-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:16px;font-weight:800;font-size:16px;background:linear-gradient(120deg,#e6b35c,#c98547);color:#281b17;box-shadow:0 4px 0 #7a4a27;transition:transform .08s}
-.l-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a4a27}
-.l-btn.slow{background:#22334b;color:var(--text);box-shadow:0 4px 0 #0a1020;border:1px solid #3a4c67}
+.l-btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:16px;font-weight:800;font-size:16px;background:linear-gradient(120deg,var(--primary),var(--primary-dark));color:var(--bg);box-shadow:0 4px 0 var(--primary-dark);transition:transform .08s}
+.l-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--primary-dark)}
+.l-btn.slow{background:var(--panel2);color:var(--text);box-shadow:0 4px 0 var(--bg);border:1px solid #3a4c67}
 .l-btn.speaking{animation:spkPulse .85s ease-in-out infinite}
 .audio-status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}
 .audio-status.live{color:var(--gold);font-weight:700}
 .pin{color:#a9c5e8;font-size:17px;min-height:24px}
 .pin button{background:none;color:var(--muted);text-decoration:underline;font-size:14px}
 .tr{color:#bdc7d5;font-size:15px;margin-top:6px}
-.ans{display:flex;gap:12px;align-items:center;width:100%;min-height:60px;padding:14px 16px;border-radius:16px;background:#22334b;border:2px solid #3a4c67;font-size:16px;font-weight:500;text-align:left;margin-top:10px;box-shadow:0 4px 0 #0a1020;transition:transform .08s}
-.ans:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0a1020}
+.ans{display:flex;gap:12px;align-items:center;width:100%;min-height:60px;padding:14px 16px;border-radius:16px;background:var(--panel2);border:2px solid #3a4c67;font-size:16px;font-weight:500;text-align:left;margin-top:10px;box-shadow:0 4px 0 var(--bg);transition:transform .08s}
+.ans:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--bg)}
 .ans.cjk{font-family:'Noto Serif SC',serif;font-size:20px}
-.ans i{font-style:normal;background:#152236;border:1px solid #495d7a;color:var(--gold);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0}
+.ans i{font-style:normal;background:var(--panel2);border:1px solid #495d7a;color:var(--gold);width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;flex-shrink:0}
 .ans.ok{border-color:var(--green);background:#1d443b}
 .ans.no{border-color:var(--red);background:#492b32;animation:shake .3s}
 .ans:disabled{cursor:default}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .sheet{position:fixed;left:0;right:0;bottom:0;transform:translateY(105%);transition:transform .25s;padding:16px 16px calc(var(--sab) + 16px);z-index:25}
 .sheet.show{transform:none}
-.sheet.good{background:#173a31;border-top:2px solid var(--green)}
-.sheet.bad{background:#40242b;border-top:2px solid var(--red)}
+.sheet.good{background:var(--panel);border-top:2px solid var(--green)}
+.sheet.bad{background:var(--panel);border-top:2px solid var(--red)}
 .sheet-in{max-width:560px;margin:auto}
 .sheet h4{margin:0 0 4px;font-size:19px}
 .sheet p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#dbe3ee}
@@ -119,10 +119,10 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .res .st span{display:inline-block;animation:pop .5s both}
 .res h2{margin:10px 0 4px;font-size:26px}
 .stats{display:flex;gap:8px;margin:18px 0}
-.stats div{flex:1;background:#22334b;border-radius:14px;padding:12px 4px;font-weight:800;font-size:18px}
+.stats div{flex:1;background:var(--panel2);border-radius:14px;padding:12px 4px;font-weight:800;font-size:18px}
 .stats small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
 .res .go{margin-top:10px}
-.toast{position:fixed;left:50%;top:calc(var(--sat) + 70px);transform:translateX(-50%);background:#24354d;border:1px solid #52647e;border-radius:14px;padding:11px 16px;font-size:14px;z-index:40;box-shadow:0 12px 30px #0007;max-width:92vw;text-align:center;display:none}
+.toast{position:fixed;left:50%;top:calc(var(--sat) + 70px);transform:translateX(-50%);background:var(--panel2);border:1px solid #52647e;border-radius:14px;padding:11px 16px;font-size:14px;z-index:40;box-shadow:0 12px 30px #0007;max-width:92vw;text-align:center;display:none}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ico{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -136,25 +136,25 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .ach .ico{width:26px;height:26px;display:block;margin:0 auto 4px}
 .x .ico{width:22px;height:22px}.say .ico{width:26px;height:26px}
 .sheet h4 .ico{width:20px;height:20px;vertical-align:-3px;stroke-width:3}
-.res .st .ico{width:52px;height:52px;color:var(--gold);filter:drop-shadow(0 0 8px #f2bd6188)}.res .st .ico:not(.f){opacity:.3;filter:none}
+.res .st .ico{width:52px;height:52px;color:var(--gold);filter:drop-shadow(0 0 8px var(--gold))}.res .st .ico:not(.f){opacity:.3;filter:none}
 .res .stats .ico{width:18px;height:18px;vertical-align:-3px}
-.pre{position:fixed;inset:0;z-index:30;background:#050914cc;backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.pre{position:fixed;inset:0;z-index:30;background:var(--bg);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
 .pre.open{display:flex}
-.pre-in{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(160deg,#1d2b42,#111a2a);border:1px solid #455672;border-radius:24px 24px 0 0;padding:20px 18px calc(var(--sab) + 18px);animation:up .22s ease-out}
+.pre-in{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid #455672;border-radius:24px 24px 0 0;padding:20px 18px calc(var(--sab) + 18px);animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .pre-h{display:flex;gap:14px;align-items:center}
 .pre-h .em{font-size:44px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:var(--c);box-shadow:0 0 24px -2px var(--c);flex-shrink:0}
 .pre-h strong{font-size:20px;display:block}
 .pre h5{margin:18px 0 8px;font-size:13px;color:var(--gold)}
-.pw{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:#22334b;border-radius:12px;padding:10px 13px;margin-bottom:6px}
+.pw{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--panel2);border-radius:12px;padding:10px 13px;margin-bottom:6px}
 .pw .zh{font-size:18px;font-weight:800}.pw small{color:var(--muted);font-size:13px;text-align:right}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:#152236;border:1px solid #3a4c67;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:var(--panel2);border:1px solid #3a4c67;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
 .pre .go{margin-top:16px}
 .island{position:relative;margin-top:6px;padding:8px 0 4px}
 .island .tier{margin:0 0 16px;justify-content:center}.island .tier:before{content:"";flex:1;height:2px;background:var(--c);opacity:.25;border-radius:2px}
 .stop{position:relative;height:140px}
 .trail{position:absolute;left:50%;top:0;width:300px;height:140px;margin-left:-150px;pointer-events:none;overflow:visible;z-index:0}
-.trail path,.sea path{fill:none;stroke:var(--c,#f2bd61);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 11;opacity:.3}
+.trail path,.sea path{fill:none;stroke:var(--c,var(--gold));stroke-width:4;stroke-linecap:round;stroke-dasharray:1 11;opacity:.3}
 .trail.lit path{opacity:.95}.trail .gl{display:none}.trail.lit path.gl{display:block;stroke-width:12;opacity:.2}
 .trail.go path{stroke:var(--gold);animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-24}}
@@ -165,10 +165,33 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sea path{stroke:var(--gold);opacity:.3}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;align-content:flex-start}
 .tiles.line{border-bottom:2px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-.tile{background:#22334b;border:2px solid #3a4c67;border-radius:12px;padding:10px 15px;font-family:'Noto Serif SC',serif;font-size:21px;font-weight:600;box-shadow:0 3px 0 #0a1020}
+.tile{background:var(--panel2);border:2px solid #3a4c67;border-radius:12px;padding:10px 15px;font-family:'Noto Serif SC',serif;font-size:21px;font-weight:600;box-shadow:0 3px 0 var(--bg)}
 .tile:active{transform:translateY(2px)}
-.prac{display:flex;gap:10px;padding:12px}.prac .go{font-size:15px;padding:13px 6px;box-shadow:0 4px 0 #0a1020}.prac .ico{width:18px;height:18px;vertical-align:-3px}
+.prac{display:flex;gap:10px;padding:12px}.prac .go{font-size:15px;padding:13px 6px;box-shadow:0 4px 0 var(--bg)}.prac .ico{width:18px;height:18px;vertical-align:-3px}
 .lnk{background:none;color:var(--gold);text-decoration:underline;font-size:13px;padding:6px 0;text-align:left}
+
+.progress-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.progress-head h3{margin:4px 0}
+.progress-ring{width:112px;height:112px;flex-shrink:0}
+.progress-ring circle{fill:none;stroke-width:10}
+.ring-track{stroke:var(--line)}
+.ring-value{stroke-linecap:round;transition:stroke-dashoffset .4s}
+.progress-ring text{fill:var(--text);font-size:20px;font-weight:800}
+.activity-chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding:12px 0 4px}
+.activity-column{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.activity-value{font-size:10px;color:var(--muted)}
+.activity-track{height:90px;width:100%;max-width:28px;background:var(--panel2);border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.activity-track i{display:block;width:100%;background:linear-gradient(180deg,var(--gold),var(--primary-dark));border-radius:8px}
+.activity-column small{font-size:10px;color:var(--muted)}
+.tier-progress{margin:12px 0}
+.tier-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:6px}
+.tier-progress strong{font-weight:700}
+.mascot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.mascot-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.mascot-face{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:38px;box-shadow:0 6px 18px #0004}
+.mascot-card strong{font-size:14px}
+.mascot-card span,.mascot-card small{color:var(--muted);font-size:11px}
+@media(max-width:420px){.tabs-in{gap:2px}.tab{font-size:10px;padding:8px 2px}.progress-ring{width:92px;height:92px}}
 </style>
 </head>
 <body>
@@ -225,6 +248,14 @@ const { regions, mapNodes, EXTRA, q } = content;
 const ttsLang = content.ttsLang || 'zh-CN';
 const languageName = content.languageName || 'target language';
 const saveKey = `mq-save-v6-${languageId}`;
+const theme = content.theme || {};
+const learning = content.learning || { minutesPerQuest: 20, questsPerWeek: 4 };
+function countPackQuests(pack) {
+  return pack.regions.reduce((total, region) => total + region.quests.length, 0)
+    + pack.EXTRA.reduce((total, tier) => total + tier.length, 0);
+}
+const questCounts = Object.fromEntries(Object.entries(window.Q_CONTENT_PACKS).map(([id, pack]) => [id, countPackQuests(pack)]));
+const totalQuests = questCounts[languageId] || 0;
 
 const achievementDefs = content.achievements || [];
 const tierColors = content.tierColors || {};
@@ -259,17 +290,24 @@ const dayKey = d => d.toLocaleDateString('sv');
 const todayKey = () => dayKey(new Date());
 const defaults = { xp: 0, coins: 0, streak: 0, bestStreak: 0, perfects: 0, hearts: 5, completed: [], missed: [], unlockedAch: [],
   skills: { Vocabulary: 0, Reading: 0, Grammar: 0, Conversation: 0, Listening: 0 }, dailyDate: "", showPinyin: true, sfx: true, freePlay: false,
-  dayStreak: 0, lastDay: "", stars: {}, autoSpeak: true, haptics: true, listenQ: true, audioMode: 'auto' };
-let save;
-try {
-  const legacy = languageId === 'zh' ? localStorage.getItem('mq-save-v6') : null;
-  save = { ...defaults, ...JSON.parse(localStorage.getItem(saveKey) || legacy || '{}') };
-} catch (e) { save = { ...defaults }; }
-save.skills = { ...defaults.skills, ...save.skills };
-['missed', 'unlockedAch', 'completed'].forEach(k => { if (!Array.isArray(save[k])) save[k] = []; });
-if (typeof save.stars !== 'object' || !save.stars) save.stars = {};
-if (save.listenQ === undefined) save.listenQ = true;
-if (!['auto', 'online', 'browser'].includes(save.audioMode)) save.audioMode = 'auto';
+  dayStreak: 0, lastDay: "", stars: {}, activity: {}, autoSpeak: true, haptics: true, listenQ: true, audioMode: 'auto' };
+function normalizeSave(input) {
+  const value = { ...defaults, ...(input && typeof input === 'object' ? input : {}) };
+  value.skills = { ...defaults.skills, ...value.skills };
+  ['missed', 'unlockedAch', 'completed'].forEach(k => { if (!Array.isArray(value[k])) value[k] = []; });
+  value.stars = { ...(value.stars && typeof value.stars === 'object' ? value.stars : {}) };
+  value.activity = { ...(value.activity && typeof value.activity === 'object' ? value.activity : {}) };
+  if (value.listenQ === undefined) value.listenQ = true;
+  if (!['auto', 'online', 'browser'].includes(value.audioMode)) value.audioMode = 'auto';
+  return value;
+}
+function readLanguageSave(id) {
+  try {
+    const legacy = id === 'zh' ? localStorage.getItem('mq-save-v6') : null;
+    return normalizeSave(JSON.parse(localStorage.getItem(`mq-save-v6-${id}`) || legacy || '{}'));
+  } catch (e) { return normalizeSave({}); }
+}
+let save = readLanguageSave(languageId);
 if (save.dailyDate !== todayKey()) save.hearts = Math.max(save.hearts, 5);
 
 let tab = 'home', S = null, answered = false, resetArm = false;
@@ -277,6 +315,86 @@ const lvl = () => 1 + Math.floor(save.xp / 100);
 const nodeUnlocked = n => save.freePlay || save.completed.length >= n.req;
 const nodeDone = n => save.completed.includes(`${n.ri}-${n.qi}`);
 const nextNode = () => mapNodes.find(n => !nodeDone(n) && nodeUnlocked(n));
+function applyTheme() {
+  const values = {
+    '--bg': theme.background,
+    '--panel': theme.panel,
+    '--panel2': theme.panelAlt,
+    '--line': theme.line,
+    '--text': theme.text,
+    '--muted': theme.muted,
+    '--gold': theme.primary,
+    '--primary-dark': theme.primaryDark,
+    '--green': theme.accent,
+    '--red': theme.danger,
+    '--blue': theme.secondary,
+    '--glow-a': theme.glowA,
+    '--glow-b': theme.glowB
+  };
+  if (document.documentElement) Object.entries(values).forEach(([key, value]) => { if (value) document.documentElement.style.setProperty(key, value); });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta && theme.background) meta.content = theme.background;
+  if (content.appTitle) document.title = content.appTitle;
+}
+function mascotStage(pack, percent) {
+  const levels = pack.theme?.mascotLevels || [{ name: 'Explorer', min: 0 }];
+  return levels.reduce((current, level) => percent >= level.min ? level : current, levels[0]);
+}
+function languageStats(id) {
+  const pack = window.Q_CONTENT_PACKS[id];
+  const data = id === languageId ? save : readLanguageSave(id);
+  const total = questCounts[id] || 0;
+  const completed = new Set(data.completed).size;
+  const percent = total ? Math.min(100, Math.round(completed / total * 100)) : 0;
+  const level = 1 + Math.floor((data.xp || 0) / 100);
+  const stage = mascotStage(pack, percent);
+  const packLearning = pack.learning || { minutesPerQuest: 20, questsPerWeek: 4 };
+  const remaining = Math.max(0, total - completed);
+  return {
+    id, pack, data, total, completed, percent, level, stage, remaining,
+    hours: remaining ? Math.max(1, Math.round(remaining * packLearning.minutesPerQuest / 60)) : 0,
+    weeks: remaining ? Math.max(1, Math.ceil(remaining / packLearning.questsPerWeek)) : 0,
+    missed: data.missed.length
+  };
+}
+function progressRing(percent, color) {
+  const circumference = 2 * Math.PI * 52;
+  return `<svg class="progress-ring" viewBox="0 0 120 120" role="img" aria-label="${percent}% complete"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-value" cx="60" cy="60" r="52" style="stroke:${color};stroke-dasharray:${circumference};stroke-dashoffset:${circumference * (1 - percent / 100)}" transform="rotate(-90 60 60)"></circle><text x="60" y="66" text-anchor="middle">${percent}%</text></svg>`;
+}
+function activityGraph(data) {
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(Date.now() - (6 - index) * 864e5);
+    const key = dayKey(date);
+    return { key, label: date.toLocaleDateString('en-US', { weekday: 'short' }), value: data.activity[key] || 0 };
+  });
+  const max = Math.max(1, ...days.map(day => day.value));
+  return `<div class="activity-chart">${days.map(day => `<div class="activity-column"><span class="activity-value">${day.value}</span><div class="activity-track"><i style="height:${Math.max(4, day.value / max * 100)}%"></i></div><small>${day.label}</small></div>`).join('')}</div>`;
+}
+function mascotCards() {
+  return Object.keys(window.Q_CONTENT_PACKS).map(id => {
+    const item = languageStats(id), packTheme = item.pack.theme || {};
+    const colors = packTheme.mascotColors || [packTheme.primary || '#f2bd61', packTheme.accent || '#73d6a0'];
+    const mascot = item.percent >= 70 && packTheme.mascotEvolved ? packTheme.mascotEvolved : packTheme.mascot || '🐉';
+    return `<div class="mascot-card"><div class="mascot-face" style="background:linear-gradient(145deg,${colors[0]},${colors[1] || colors[0]})">${mascot}</div><strong>${packTheme.mascotName || item.pack.languageName}</strong><span>${item.pack.languageName} · ${item.stage.name} · Lv ${item.level}</span><div class="bar"><i style="width:${item.percent}%"></i></div><small>${item.completed}/${item.total} quests · ${item.percent}%</small></div>`;
+  }).join('');
+}
+function viewMascots() {
+  return `<div class="card"><div class="eyebrow">All languages</div><h3>Mascot overview</h3><p class="muted">Stages reflect quest completion; levels reflect XP.</p></div><div class="card"><div class="mascot-grid">${mascotCards()}</div></div>`;
+}
+function viewProgress() {
+  const stats = languageStats(languageId);
+  const tierRows = regions.map((region, ri) => {
+    const done = region.quests.filter((quest, qi) => save.completed.includes(`${ri}-${qi}`)).length;
+    const percent = region.quests.length ? Math.round(done / region.quests.length * 100) : 0;
+    return `<div class="tier-progress"><div><strong>${region.name}</strong><span>${done}/${region.quests.length}</span></div><div class="bar"><i style="width:${percent}%;background:${tierColor(region.tier)}"></i></div></div>`;
+  }).join('');
+  const skills = Object.entries(save.skills).map(([name, value]) => `<div class="skill"><div><span>${name}</span><span class="muted">${Math.min(100, value)}%</span></div><div class="bar"><i style="width:${Math.min(100, value)}%"></i></div></div>`).join('');
+  return `<div class="card"><div class="progress-head"><div><div class="eyebrow">${stats.pack.languageName} progress</div><h3>${stats.completed} of ${stats.total} quests</h3><p class="muted">${stats.remaining ? `About ${stats.hours} hours · ${stats.weeks} weeks at ${stats.pack.learning?.questsPerWeek || 4} quests/week` : 'Quest path complete!'}</p></div>${progressRing(stats.percent, tierColor(regions[0]?.tier))}</div></div>
+  <div class="card"><h3>Seven-day activity</h3>${activityGraph(save)}<p class="muted">XP earned each day</p></div>
+  <div class="card"><h3>Skills</h3>${skills}</div>
+  <div class="card"><h3>Quest path</h3>${tierRows}</div>
+  <button class="go ghost" onclick="go('mascots')">View all mascots</button>`;
+}
 function persist() { try { localStorage.setItem(saveKey, JSON.stringify(save)); } catch (e) {} }
 function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = 'none', 2600); }
 function buzz(p) { if (save.haptics && navigator.vibrate) navigator.vibrate(p); }
@@ -451,7 +569,7 @@ function speak(text, rate = 0.85, isAuto = false) {
 const fx = $('fx'), fc = fx.getContext('2d'); let bits = [];
 function confetti(n = 60) {
   fx.width = innerWidth; fx.height = innerHeight;
-  const cols = ['#f2bd61', '#73d6a0', '#8eb8ff', '#f9a8d4', '#ed7770'];
+  const cols = [theme.primary || '#f2bd61', theme.accent || '#73d6a0', theme.secondary || '#8eb8ff', theme.primary || '#f2bd61', theme.danger || '#ed7770'];
   for (let i = 0; i < n; i++) bits.push({ x: innerWidth / 2, y: innerHeight * .4, vx: (Math.random() - .5) * 12, vy: -Math.random() * 12 - 3, l: 70, c: cols[i % 5], s: 4 + Math.random() * 5 });
   if (bits.length === n) loop();
 }
@@ -467,7 +585,7 @@ function hud() {
   const l = lvl();
   $('lv').textContent = 'Lv ' + l; $('xpb').style.width = (save.xp % 100) + '%';
   $('dayS').innerHTML = ic('flame', 'f fl') + ' ' + save.dayStreak; $('hr').innerHTML = ic('heart', 'f hr') + ' ' + save.hearts; $('co').innerHTML = ic('coin', 'cn') + ' ' + save.coins;
-  const tabs = [['home', 'map', 'Quests'], ['review', 'cycle', 'Review'], ['me', 'orb', 'Profile']];
+  const tabs = [['home', 'map', 'Quests'], ['review', 'cycle', 'Review'], ['progress', 'mountain', 'Progress'], ['mascots', 'trophy', 'Mascots'], ['me', 'orb', 'Profile']];
   $('tabs').innerHTML = tabs.map(([id, gi, nm]) => `<button class="tab ${tab === id ? 'on' : ''}" onclick="go('${id}')"><span>${ic(gi)}</span>${nm}${id === 'review' && save.missed.length ? `<em>${save.missed.length}</em>` : ''}</button>`).join('');
 }
 function go(t) { tab = t; render(); scrollTo(0, 0); }
@@ -476,7 +594,11 @@ function switchLanguage(id) {
   try { localStorage.setItem('mq-language', id); } catch (e) {}
   location.search = `?lang=${encodeURIComponent(id)}`;
 }
-function render() { hud(); $('view').innerHTML = tab === 'home' ? viewHome() : tab === 'review' ? viewReview() : viewMe(); }
+function render() {
+  hud();
+  const views = { home: viewHome, review: viewReview, progress: viewProgress, mascots: viewMascots, me: viewMe };
+  $('view').innerHTML = (views[tab] || viewHome)();
+}
 
 function viewHome() {
   const nx = nextNode(), doneToday = save.dailyDate === todayKey();
@@ -507,16 +629,16 @@ function tapNode(i) {
   if (!nodeUnlocked(n)) { toast(`Finish ${n.req - save.completed.length} more quest(s) to unlock, or turn on Free play in Profile.`); buzz(30); return; }
   preview(n);
 }
-const TYPE_LBL = { 'Vocabulary': 'Vocabulary', 'Meaning': 'Sentence meaning', 'Idiom (成语)': 'Idioms 成语', 'Complete the sentence': 'Fill the gap', 'Word order': 'Word order', 'Build the sentence': 'Word order', 'Reading': 'Reading', 'Conversation': 'Replies' };
+const TYPE_LBL = { 'Vocabulary': 'Vocabulary', 'Meaning': 'Sentence meaning', 'Idiom (成语)': 'Idioms 成语', 'Idiom': 'Idioms', 'Complete the sentence': 'Fill the gap', 'Word order': 'Word order', 'Build the sentence': 'Word order', 'Reading': 'Reading', 'Conversation': 'Replies', 'Grammar': 'Grammar', 'Pragmatics': 'Pragmatics', 'Conjugation': 'Conjugation' };
 function preview(n) {
-  const items = regions[n.ri].quests[n.qi].items, cnt = {};
+  const quest = regions[n.ri].quests[n.qi], items = quest.items, cnt = {}, sessionSize = quest.sessionSize || Math.max(10, items.length);
   items.forEach(it => { const l = TYPE_LBL[it.type] || it.type; cnt[l] = (cnt[l] || 0) + 1; });
   const words = items.filter(it => ['Vocabulary', 'Idiom (成语)', 'Meaning'].includes(it.type)).slice(0, 6);
   const st = save.stars[`${n.ri}-${n.qi}`] || 0;
   $('preIn').innerHTML = `<div class="pre-h" style="--c:${tierColor(n.tier)}"><div class="em">${n.icon}</div><div><strong>${n.name}</strong><div class="muted">${n.region}</div></div></div>
   <h5>What you’ll learn</h5><div class="muted" style="font-size:15px;color:var(--text)">${n.desc}</div>
   ${words.length ? `<h5>A taste of what’s inside</h5>${words.map(w => `<div class="pw"><span class="zh">${w.hanzi}</span><small>${w.translation}</small></div>`).join('')}` : ''}
-  <h5>10 mixed questions · a fresh mix every play</h5>
+  <h5>${sessionSize} mixed questions · a fresh mix every play</h5>
   <div class="chips">${Object.entries(cnt).map(([k, v]) => `<span>${k} × ${v}</span>`).join('')}</div>
   <button class="go" onclick="closePre();startQuest(${n.ri},${n.qi})">${nodeDone(n) ? 'Play again' + (st ? ' · best ' + st + '/3 stars' : '') : 'Start quest'}</button>
   <button class="go ghost" style="margin-top:10px" onclick="closePre()">Not now</button>`;
@@ -533,8 +655,11 @@ function setAudioMode(m) { save.audioMode = m; persist(); render(); toast(`Audio
 function viewMe() {
   const l = lvl(), rank = l >= 8 ? 'Mythic' : l >= 5 ? 'Legendary' : l >= 3 ? 'Epic' : 'Rare';
   const am = save.audioMode || 'auto';
+  const mascot = l >= 5 ? (theme.mascotEvolved || theme.mascot || '🐉') : (theme.mascot || '🐲');
+  const mascotName = theme.mascotName || 'Longlong';
+  const mascotSubtitle = theme.mascotSubtitle || '';
   return `<div class="card"><h3>Language</h3><div class="seg">${Object.entries(window.Q_CONTENT_PACKS).map(([id, pack]) => `<button class="${id === languageId ? 'on' : ''}" onclick="switchLanguage('${id}')">${pack.languageName}</button>`).join('')}</div><div class="muted">Each language keeps separate progress.</div></div>
-  <div class="card"><div class="hero"><div class="big" style="filter:drop-shadow(0 0 12px ${l >= 8 ? '#c084fc' : l >= 5 ? '#f2bd61' : l >= 3 ? '#60a5fa' : '#3eb489'})">${l >= 5 ? '🐉' : '🐲'}</div><div><strong>Longlong · 龙龙 <span class="muted">${rank}</span></strong><div class="muted">Level ${l} · ${save.xp} XP · best combo ${save.bestStreak}</div></div></div></div>
+  <div class="card"><div class="hero"><div class="big" style="filter:drop-shadow(0 0 12px ${l >= 8 ? '#c084fc' : l >= 5 ? '#f2bd61' : l >= 3 ? '#60a5fa' : '#3eb489'})">${mascot}</div><div><strong>${mascotName} ${mascotSubtitle ? `· ${mascotSubtitle}` : ''} <span class="muted">${rank}</span></strong><div class="muted">Level ${l} · ${save.xp} XP · best combo ${save.bestStreak}</div></div></div></div>
   <div class="card"><h3>Badges ${save.unlockedAch.length}/${achievementDefs.length}</h3><div class="badges">${achievementDefs.map(a => `<div class="ach ${save.unlockedAch.includes(a.id) ? 'on' : ''}">${ic(a.icon)}${a.label}</div>`).join('')}</div></div>
   <div class="card"><h3>Skills</h3>${Object.entries(save.skills).map(([k, v]) => `<div class="skill"><div><span>${k}</span><span class="muted">${Math.min(100, v)}%</span></div><div class="bar"><i style="width:${Math.min(100, v)}%"></i></div></div>`).join('')}</div>
   <div class="card"><h3>Audio Engine</h3>
@@ -555,7 +680,7 @@ function resetAll() {
     localStorage.removeItem(saveKey);
     if (languageId === 'zh') localStorage.removeItem('mq-save-v6');
   } catch (e) {}
-  save = { ...defaults, skills: { ...defaults.skills }, completed: [], missed: [], unlockedAch: [], stars: {} }; resetArm = false; render(); toast('Progress reset.');
+  save = normalizeSave({}); resetArm = false; render(); toast('Progress reset.');
 }
 
 /* quiz */
@@ -564,7 +689,7 @@ function build(base, ri, qi, oi) {
   return { ...base, ri, qi, oi, opts: o.map(x => x.text), correct: o.findIndex(x => x.ok) };
 }
 function begin(items, review, ri, qi, title) {
-  if (save.hearts <= 0) { save.hearts = 5; toast('Longlong restored your hearts '); }
+  if (save.hearts <= 0) { save.hearts = 5; toast(`${theme.mascotName || 'Longlong'} restored your hearts`); }
   S = { items, total: items.length, i: 0, right: 0, wrong: 0, combo: 0, review, ri, qi, xp: 0, title };
   $('quiz').classList.add('open'); persist(); hud(); ask();
 }
@@ -575,7 +700,7 @@ function muteListen() {
   if (S.i >= S.items.length) finish(); else ask();
 }
 const sayOf = it => it.say === undefined ? it.hanzi : it.say;
-const WORDY = ['Vocabulary', 'Idiom (成语)', 'Meaning'], isS = x => x.type === 'Meaning' || /[。？！.!?]/.test(x.hanzi);
+const WORDY = ['Vocabulary', 'Idiom (成语)', 'Idiom', 'Meaning', 'Conjugation', 'Grammar', 'Pragmatics'], isS = x => x.type === 'Meaning' || /[。？！.!?]/.test(x.hanzi);
 const RAWP = ri => regions[ri].quests.flatMap(qq => qq.items).filter(x => WORDY.includes(x.type));
 function variants(it) {
   const out = [it], mk = (ex, o, c) => { const s = shuffle(o); return { ...it, ...ex, opts: s, correct: s.indexOf(c) }; };
@@ -602,7 +727,7 @@ function variants(it) {
 function compose(bases, n) {
   const out = [], tc = {}, bc = new Map(), order = shuffle(bases);
   const add = (b, v) => { out.push(v); tc[v.type] = (tc[v.type] || 0) + 1; bc.set(b, (bc.get(b) || 0) + 1); };
-  order.slice(0, n).forEach(b => add(b, shuffle(variants(b)).find(x => (tc[x.type] || 0) < 3) || b));
+  order.slice(0, n).forEach(b => add(b, b));
   for (let g = 0; out.length < n && g < 1000; g++) {
     const b = order[g % order.length]; if ((bc.get(b) || 0) >= 3) continue;
     const v = shuffle(variants(b)).find(x => (g >= 200 || (tc[x.type] || 0) < 3) && !out.some(o => o.hanzi === x.hanzi && o.type === x.type)); if (v) add(b, v);
@@ -630,7 +755,11 @@ function startPractice(daily) {
   const src = (done.length ? done : [mapNodes[0]]).flatMap(n => regions[n.ri].quests[n.qi].items.map((x, oi) => build(x, n.ri, n.qi, oi)));
   begin(compose(src, 10), true, 0, 0, daily ? 'Daily challenge done' : 'Practice done'); S.daily = daily;
 }
-function startQuest(ri, qi) { const its = regions[ri].quests[qi].items.map((x, oi) => build(x, ri, qi, oi)); begin(compose(its, Math.max(10, its.length)), false, ri, qi); }
+function startQuest(ri, qi) {
+  const quest = regions[ri].quests[qi];
+  const its = quest.items.map((x, oi) => build(x, ri, qi, oi));
+  begin(compose(its, quest.sessionSize || Math.max(10, its.length)), false, ri, qi);
+}
 function startReview() { if (save.missed.length) begin(compose(save.missed.map(m => build(regions[m.ri].quests[m.qi].items[m.oi], m.ri, m.qi, m.oi)), Math.min(10, Math.max(5, save.missed.length))), true); }
 function closeQuiz() { stopAudio(); $('quiz').classList.remove('open'); $('sheet').classList.remove('show'); S = null; render(); }
 const hideTr = it => ['Meaning', 'Vocabulary', 'Idiom (成语)'].includes(it.type);
@@ -663,7 +792,7 @@ function ask() {
   }
 }
 
-function addXp(n) { const b = lvl(); save.xp += n; S.xp += n; if (lvl() > b) { setTimeout(() => { toast(` Level up! You’re now level ${lvl()}`); confetti(80); buzz([30, 40, 30]); }, 500); } }
+function addXp(n) { save.activity[todayKey()] = (save.activity[todayKey()] || 0) + n; const b = lvl(); save.xp += n; S.xp += n; if (lvl() > b) { setTimeout(() => { toast(` Level up! You’re now level ${lvl()}`); confetti(80); buzz([30, 40, 30]); }, 500); } }
 function pick(n) {
   if (answered || !S) return; answered = true;
   const it = S.items[S.i], ok = n === it.correct; tone(ok); buzz(ok ? 15 : [40, 30, 40]);
@@ -718,7 +847,7 @@ function finish() {
   addXp(bonus); checkAch(); persist(); hud(); confetti(perfect ? 90 : 45); buzz([20, 30, 60]);
   const nx = !S.review && nextNode(), pcs = S.total;
   $('quiz').innerHTML = `<div class="q-body"><div class="res"><div class="st">${[1, 2, 3].map(n => `<span style="animation-delay:${n * .25}s">${ic('star', n <= stars || S.review ? 'f' : '')}</span>`).join('')}</div>
-  <h2>${perfect ? 'Flawless!' : S.title || (S.review ? 'Review done' : 'Quest complete')}</h2><div class="muted">${perfect ? 'Not a single slip. Longlong’s orb is glowing.' : 'Misses are saved in Review so you can fix them later.'}</div>
+  <h2>${perfect ? 'Flawless!' : S.title || (S.review ? 'Review done' : 'Quest complete')}</h2><div class="muted">${perfect ? `Not a single slip. ${theme.mascotName || 'Longlong'}’s orb is glowing.` : 'Misses are saved in Review so you can fix them later.'}</div>
   <div class="stats"><div>${S.right}/${pcs}<small>first try</small></div><div>+${S.xp}<small>XP</small></div><div>${ic('flame', 'f fl')} ${save.dayStreak}<small>day streak</small></div></div>
   ${nx ? `<button class="go" onclick="startQuest(${nx.ri},${nx.qi})">Next: ${nx.name}</button>` : ''}
   <button class="go ${nx ? 'ghost' : ''}" onclick="closeQuiz()">Back to path</button></div></div>`;
@@ -730,6 +859,7 @@ document.addEventListener('keydown', e => {
   else if (answered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); }
   else if (e.key.toLowerCase() === 'r') speak(sayOf(S.items[S.i]), 0.85);
 });
+applyTheme();
 render();
 </script>
 <script>
