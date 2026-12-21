@@ -8,10 +8,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mandarin Quest">
+<meta name="apple-mobile-web-app-title" content="Language Quest">
+<link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Mandarin Quest: HSK 1 to 6</title>
-<meta name="claude:search" content="Mandarin Quest is a mobile-friendly game for learning Chinese from HSK 1 to HSK 6. You tap through a winding quest path, answer quick vocabulary, grammar and idiom questions, and earn stars, combos, XP and a daily streak. It looks like a dark fantasy map in the style of Duolingo.">
+<title>Language Quest</title>
+<meta name="claude:search" content="Language Quest is a mobile-friendly game for learning Chinese, French or German. You follow a quest path, answer short questions, hear a mascot cheer you on, and track streaks and personal bests. It looks like a dark fantasy map.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Noto+Serif+SC:wght@600;800&display=swap');
 :root{--bg:#0c1220;--panel:#151e30;--line:#2b3b55;--text:#f4f1e9;--muted:#a5b1c3;--gold:#f2bd61;--red:#ed7770;--green:#73d6a0;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);color-scheme:dark}
@@ -123,6 +124,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .stats small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
 .res .go{margin-top:10px}
 .toast{position:fixed;left:50%;top:calc(var(--sat) + 70px);transform:translateX(-50%);background:#24354d;border:1px solid #52647e;border-radius:14px;padding:11px 16px;font-size:14px;z-index:40;box-shadow:0 12px 30px #0007;max-width:92vw;text-align:center;display:none}
+.mascot{position:fixed;left:50%;top:calc(var(--sat) + 68px);transform:translate(-50%,-10px);width:min(92vw,360px);display:flex;gap:10px;align-items:center;background:#24354d;border:1px solid var(--gold);border-radius:18px;padding:10px 14px;z-index:45;opacity:0;pointer-events:none;transition:.25s}
+.mascot.show{opacity:1;transform:translate(-50%,0)}.mascot span{font-size:38px}.mascot p{margin:0;font-size:14px}.mascot b{display:block;color:var(--gold)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .ico{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -169,6 +172,22 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .tile:active{transform:translateY(2px)}
 .prac{display:flex;gap:10px;padding:12px}.prac .go{font-size:15px;padding:13px 6px;box-shadow:0 4px 0 #0a1020}.prac .ico{width:18px;height:18px;vertical-align:-3px}
 .lnk{background:none;color:var(--gold);text-decoration:underline;font-size:13px;padding:6px 0;text-align:left}
+.kbd{display:none}
+@media(hover:hover){.go:hover,.node:not(.lock):hover,.ans:hover:not(:disabled),.tile:hover,.tab:hover,.seg button:hover{filter:brightness(1.15)}}
+@media(min-width:900px){
+.tabs{top:0;right:auto;width:104px;border-top:0;border-right:1px solid var(--line);padding:16px 10px}
+.tabs-in{flex-direction:column}.tab{flex:none;min-height:66px}
+.hud,.view{margin-left:104px}
+.hud-in,.view{max-width:960px}.view{margin-right:auto;margin-left:max(104px,calc(50% - 428px));padding:24px 24px 40px}
+.view.home{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.home aside{grid-column:2;grid-row:1;position:sticky;top:76px}.home .path{grid-column:1;grid-row:1}
+.view.me,.view.ranks{columns:2;column-gap:16px}.view.me .card,.view.ranks .card{break-inside:avoid}
+.view.review{max-width:560px}
+.q-top,.q-body{max-width:680px}.q-body{padding-top:9vh}
+.pre{align-items:center}.pre-in{border-radius:24px}
+.mascot{left:auto;right:24px;transform:translateY(-10px)}.mascot.show{transform:none}
+.kbd{display:block;text-align:center;margin-top:16px}
+}
 </style>
 </head>
 <body>
@@ -183,10 +202,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <div class="sheet" id="sheet"></div>
 <div class="pre" id="pre" onclick="if(event.target===this)closePre()"><div class="pre-in" id="preIn"></div></div>
 <div class="toast" id="toast"></div>
+<div class="mascot" id="mascot" role="status"></div>
 
 <script src="./content/zh.js"></script>
 <script src="./content/de.js"></script>
 <script src="./content/fr.js"></script>
+<script src="./content/stories.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const P = {
@@ -201,6 +222,12 @@ const P = {
  spk:'<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.500a8 8 0 0 1 0 11"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',
  check:'<path d="M5 12.500l4.5 4.500L19 7"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z"/>',
+ train:'<rect x="6" y="4" width="12" height="13" rx="3"/><path d="M6 11h12M9 20l1-3M15 20l-1-3"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ sparkles:'<path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>',
+ crown:'<path d="M4 18l-1-11 5 4 4-7 4 7 5-4-1 11z"/>',
+ scroll:'<path d="M7 4h11v16H7zM10 9h5M10 13h5"/>',
  sprout:'<path d="M12 20v-8M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
  lantern:'<rect x="7" y="6" width="10" height="11" rx="5"/><path d="M12 3v3M12 17v3M10 20h4M7 11h10"/>',
  book:'<path d="M5 4h13v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M9 8h6"/>',
@@ -226,6 +253,243 @@ const { regions, mapNodes, EXTRA, q } = content;
 const ttsLang = content.ttsLang || 'zh-CN';
 const languageName = content.languageName || 'target language';
 const saveKey = `mq-save-v6-${languageId}`;
+
+const isZh = languageId === 'zh';
+const M = {
+  zh: { face: '🐉', name: 'Longlong', hi: '加油! Ready for a quest?', yay: '太棒了!' },
+  fr: { face: '🐓', name: 'Coco', hi: 'Salut ! Ready for a quest?', yay: 'Magnifique !' },
+  de: { face: '🐻', name: 'Bruno', hi: 'Hallo! Ready for a quest?', yay: 'Wunderbar!' }
+}[languageId] || { face: '🦉', name: 'Olli', hi: 'Ready for a quest?', yay: 'Great!' };
+function cheer(text) {
+  const el = $('mascot');
+  el.innerHTML = `<span>${face()}</span><p><b>${M.name}</b>${text}</p>`;
+  el.classList.add('show'); clearTimeout(cheer.t); cheer.t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+function fanfare() {
+  if (!save.sfx) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+    [523, 659, 784, 1047].forEach((f, i) => {
+      const t = actx.currentTime + .25 + i * .12, o = actx.createOscillator(), g = actx.createGain();
+      o.connect(g); g.connect(actx.destination); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + (i === 3 ? .6 : .2));
+      o.start(t); o.stop(t + .65);
+    });
+  } catch (e) {}
+}
+function viewRanks() {
+  const best = [...(save.runs || [])].sort((a, b) => b.xp - a.xp).slice(0, 10);
+  const langs = Object.entries(window.Q_CONTENT_PACKS).map(([id, p]) => {
+    let d = {}; try { d = id === languageId ? save : JSON.parse(localStorage.getItem('mq-save-v6-' + id) || '{}'); } catch (e) {}
+    return [p.languageName, d.xp || 0];
+  }).sort((a, b) => b[1] - a[1]);
+  const row = (i, a, b) => `<div class="pw"><span>${['🥇', '🥈', '🥉'][i] || i + 1 + '.'} ${a}</span><small>${b}</small></div>`;
+  return boardCard() + friendsCard() + `<div class="card"><h3>Best ${content.languageName} runs</h3>${best.length ? best.map((x, i) => row(i, esc(x.title), x.xp + ' XP · ' + x.date)).join('') : '<div class="muted">Finish a quest to set your first record.</div>'}</div>
+  <div class="card"><h3>Your languages</h3>${langs.map((x, i) => row(i, x[0], x[1] + ' XP')).join('')}</div>`;
+}
+
+/* Shared leaderboard: paste your Supabase project URL and publishable key (see supabase.sql) */
+const LB = { url: '', key: '' };
+const weekKey = () => { const d = new Date(); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
+const weekXp = () => save.week === weekKey() ? save.weekXp || 0 : 0;
+const player = () => { try { return JSON.parse(localStorage.getItem('mq-player')); } catch (e) { return null; } };
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+async function rpc(fn, body) {
+  const res = await fetch(`${LB.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: LB.key, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(res.status);
+  const t = await res.text(); return t ? JSON.parse(t) : null;
+}
+async function submitScore() {
+  const p = player();
+  if (LB.url && p && weekXp()) await rpc('submit_score', { p_player: p.id, p_name: p.name, p_lang: languageId, p_xp: weekXp() });
+}
+function joinBoard() {
+  const name = $('nick').value.trim().slice(0, 20);
+  if (!name) return toast('Pick a nickname first.');
+  try { localStorage.setItem('mq-player', JSON.stringify({ id: player()?.id || crypto.randomUUID(), name })); } catch (e) {}
+  render();
+}
+async function loadBoard() {
+  const el = $('board'); if (!el) return;
+  try {
+    await submitScore();
+    const rows = await rpc('leaderboard', { p_player: player().id, p_lang: languageId });
+    el.innerHTML = (rows[0]?.tier !== undefined ? `<h3>${['🥉 Bronze', '🥈 Silver', '🥇 Gold'][rows[0].tier]} league</h3><div class="muted">Top quarter moves up each week, bottom quarter moves down.</div>` : '') + (rows.length ? rows.map(x => `<div class="pw" ${x.me ? 'style="border:1px solid var(--gold)"' : ''}><span>${x.pos}. ${esc(x.name)}</span><small>${x.xp} XP</small></div>`).join('') : '<div class="muted">No scores yet this week. Finish a quest to take first place.</div>');
+  } catch (e) { el.innerHTML = '<div class="muted">Couldn’t load the leaderboard. Check your connection and open this tab again.</div>'; }
+}
+function boardCard() {
+  if (!LB.url || !LB.key) return '';
+  if (!player()) return '<div class="card"><h3>Join this week’s league</h3><div class="muted">Your nickname and weekly XP will be visible to other players.</div><input id="nick" maxlength="20" placeholder="Nickname" style="width:100%;margin:10px 0;padding:12px;border-radius:12px;font:inherit"><button class="go" onclick="joinBoard()">Join</button></div>';
+  setTimeout(loadBoard);
+  return `<div class="card"><h3>This week’s ${content.languageName} league</h3><div id="board" class="muted">Loading…</div></div>`;
+}
+
+/* Spaced repetition (Leitner boxes) */
+const GAPS = [0, 1, 3, 7, 14, 30];
+const cardKey = it => `${it.ri}-${it.qi}-${it.oi}`;
+const inDays = n => dayKey(new Date(Date.now() + n * 864e5));
+function grade(it, ok) {
+  save.srs = save.srs || {};
+  const c = save.srs[cardKey(it)];
+  if (ok && c && c.due > todayKey()) return; // early repeats don't promote
+  const box = ok ? Math.min(5, (c?.box || 0) + 1) : 0;
+  save.srs[cardKey(it)] = { box, due: inDays(GAPS[box]) };
+}
+const recapPool = () => mapNodes.filter(n => save.freePlay || nodeDone(n)).flatMap(n => regions[n.ri].quests[n.qi].items.map((x, oi) => build(x, n.ri, n.qi, oi)));
+const dueCount = () => recapPool().filter(it => !((save.srs || {})[cardKey(it)]?.due > todayKey())).length;
+function startRecap() {
+  const pool = shuffle(recapPool());
+  if (!pool.length) return toast('Finish one quest to unlock Recap.');
+  const card = it => (save.srs || {})[cardKey(it)];
+  // due reviews first (oldest first), then never practised, then the soonest upcoming
+  const rank = it => { const c = card(it); return !c ? '1' : c.due <= todayKey() ? '0' + c.due : '2' + c.due; };
+  const items = shuffle(pool.sort((a, b) => rank(a).localeCompare(rank(b))).slice(0, 15)).map(b => {
+    const all = variants(b), hard = all.filter(v => v.type !== 'True or false' && v.type !== b.type);
+    const typed = all.find(v => v.typed);
+    if (typed && Math.random() < .7) return typed;
+    return shuffle((card(b)?.box || 0) >= 2 && hard.length ? hard : all)[0] || b;
+  });
+  begin(items, true, 0, 0, 'Recap done');
+}
+
+/* typed answers */
+const norm = t => String(t).replace(/\(.*?\)/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+function askType(it, pct) {
+  $('quiz').innerHTML = `<div class="q-top"><button class="x" onclick="closeQuiz()" aria-label="Close">${ic('x')}</button><div class="bar"><i style="width:${pct}%"></i></div><div class="pill">${ic('heart', 'f hr')} ${S.boss ? S.lives : save.hearts}</div></div>
+  <div class="q-body" id="qb"><span class="type">${it.retry ? 'Try again · ' : ''}Type it in ${languageName}</span><div class="tr" style="font-size:22px;margin:16px 0">${it.translation}</div>
+  <input id="typed" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${isZh ? 'Characters or pinyin (tones optional)' : 'Your answer (accents optional)'}" style="width:100%;padding:14px;border-radius:14px;border:2px solid var(--line);background:#22334b;color:var(--text);font:inherit;font-size:18px" onkeydown="if(event.key==='Enter')checkTyped()">
+  <button class="go" style="margin-top:16px" onclick="checkTyped()">Check</button></div>`;
+  $('typed').focus();
+}
+function checkTyped() {
+  const it = S.items[S.i], v = norm($('typed').value);
+  if (answered || !v) return;
+  const good = [...it.hanzi.split('/'), ...(isZh ? [it.pinyin] : [])].map(norm);
+  $('typed').disabled = true; pick(good.includes(v) ? it.correct : -2);
+}
+
+/* streak freeze */
+function buyFreeze() {
+  if ((save.freezes || 0) >= 2) return toast('You can hold two freezes.');
+  if (save.coins < 100) return toast('You need 100 coins.');
+  save.coins -= 100; save.freezes = (save.freezes || 0) + 1; persist(); render();
+}
+
+/* backup */
+function exportSave() {
+  const data = {};
+  Object.keys(localStorage).filter(k => k.startsWith('mq-')).forEach(k => data[k] = localStorage.getItem(k));
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+  a.download = `language-quest-backup-${todayKey()}.json`; a.click();
+}
+async function importSave(file) {
+  try {
+    const data = Object.entries(JSON.parse(await file.text())).filter(([k]) => k.startsWith('mq-'));
+    if (!data.length) throw 0;
+    data.forEach(([k, v]) => localStorage.setItem(k, v)); location.reload();
+  } catch (e) { toast('That file isn’t a Language Quest backup.'); }
+}
+
+/* friend leagues */
+const myCode = () => player()?.code;
+async function setLeague(code) {
+  code = code.trim().toUpperCase();
+  if (code && code.length !== 6) return toast('Codes have 6 characters.');
+  try {
+    await rpc('join_league', { p_player: player().id, p_code: code });
+    localStorage.setItem('mq-player', JSON.stringify({ ...player(), code })); render();
+  } catch (e) { toast('Couldn’t update your league. Try again.'); }
+}
+const rows = list => list.map(x => `<div class="pw" ${x.me ? 'style="border:1px solid var(--gold)"' : ''}><span>${x.pos}. ${esc(x.name)}</span><small>${x.xp} XP</small></div>`).join('');
+async function loadFriends() {
+  try {
+    await submitScore();
+    const list = await rpc('friends', { p_player: player().id, p_lang: languageId });
+    const sum = list.reduce((a, x) => a + x.xp, 0), goal = 500 * Math.max(2, list.length);
+    if ($('friends')) $('friends').innerHTML = `<div class="skill"><div><span>Team goal ${sum >= goal ? '🎉' : ''}</span><span>${sum}/${goal} XP</span></div><div class="bar"><i style="width:${Math.min(100, sum / goal * 100)}%"></i></div></div><br>` + rows(list);
+  } catch (e) { if ($('friends')) $('friends').textContent = 'Couldn’t load friends.'; }
+}
+function friendsCard() {
+  if (!LB.url || !player()) return '';
+  if (myCode()) { setTimeout(loadFriends); return `<div class="card"><h3>Friends · code ${esc(myCode())}</h3><div id="friends" class="muted">Loading…</div><button class="lnk" onclick="setLeague('')">Leave this league</button></div>`; }
+  return `<div class="card"><h3>Friend league</h3><input id="code" maxlength="6" placeholder="Friend’s code" style="width:100%;margin:8px 0;padding:12px;border-radius:12px;font:inherit"><button class="go ghost" onclick="setLeague($('code').value)">Join</button><button class="lnk" onclick="setLeague(Math.random().toString(36).slice(2,8).padEnd(6,'X'))">Create a new league</button></div>`;
+}
+
+/* daily quests */
+const today = () => save.day?.date === todayKey() ? save.day : (save.day = { date: todayKey(), recap: 0, combo: 0, rounds: 0, chest: false });
+const GOALS = [['recap', 10, 'Answer 10 recap questions'], ['combo', 5, 'Get a 5 combo'], ['rounds', 2, 'Finish 2 rounds']];
+function checkChest() {
+  const d = today();
+  if (!d.chest && GOALS.every(([k, n]) => d[k] >= n)) { d.chest = true; save.coins += 50; persist(); hud(); toast('Daily chest opened: +50 coins'); }
+}
+const dailyCard = () => `<div class="card"><h3>Daily quests ${today().chest ? '· chest opened 🎁' : '· 🎁 50 coins'}</h3>${GOALS.map(([k, n, label]) => `<div class="skill"><div><span>${label}</span><span class="muted">${Math.min(n, today()[k])}/${n}</span></div><div class="bar"><i style="width:${Math.min(100, today()[k] / n * 100)}%"></i></div></div>`).join('')}</div>`;
+
+/* boss battles */
+const crowned = ri => (save.crowns || []).includes(ri);
+function startBoss(ri) {
+  const pool = regions[ri].quests.flatMap((q, qi) => q.items.map((x, oi) => build(x, ri, qi, oi)));
+  const items = shuffle(pool).slice(0, 12).map(b => WORDY.includes(b.type) && !isS(b) && Math.random() < .7
+    ? { ...b, type: 'Type it', typed: true, explain: `${b.hanzi} means “${b.translation}”.` }
+    : shuffle(variants(b).filter(v => v.type !== 'True or false'))[0] || b);
+  begin(items, true, ri, 0, 'Boss defeated! 👑'); S.boss = true; S.lives = 3; ask();
+}
+function bossButton(ns) {
+  const ri = ns[0].ri, open = save.freePlay || ns.every(nodeDone);
+  return `<button class="go ${open ? '' : 'ghost'}" style="margin:8px 0" ${open ? `onclick="startBoss(${ri})"` : 'disabled'}>${crowned(ri) ? '👑 Boss beaten · fight again' : open ? '⚔️ Fight the level boss' : '🔒 Finish this level to face the boss'}</button>`;
+}
+
+/* lightning round */
+function startBlitz() {
+  const pool = (recapPool().length ? recapPool() : regions[0].quests[0].items.map((x, oi) => build(x, 0, 0, oi))).filter(x => WORDY.includes(x.type));
+  if (!pool.length) return toast('Finish a vocabulary quest first.');
+  const items = [];
+  while (items.length < 90) items.push(...shuffle(pool).map(b => shuffle(variants(b).filter(v => !v.typed && !v.tiles && v.skill !== 'Listening' && v.type !== 'True or false'))[0] || b));
+  begin(items, true, 0, 0, ''); const run = S; run.blitz = true; run.end = Date.now() + 60000; ask();
+  run.timer = setInterval(() => {
+    if (S !== run) return clearInterval(run.timer);
+    const left = Math.ceil((run.end - Date.now()) / 1000), el = $('quiz').querySelector('.q-top .pill');
+    if (el) el.textContent = `⏱ ${Math.max(0, left)}`;
+    if (left <= 0) finish();
+  }, 200);
+}
+
+/* word album and mascot growth */
+const words = () => regions.flatMap((r, ri) => r.quests.flatMap((q, qi) => q.items.map((x, oi) => ({ ...x, c: (save.srs || {})[`${ri}-${qi}-${oi}`] })))).filter(x => x.c?.box > 0 && WORDY.includes(x.type));
+const HATS = { '🕶️': 100, '🎩': 150, '👑': 300 };
+const face = () => M.face + (save.hat || '');
+const stage = () => { const n = words().filter(x => x.c.box >= 3).length; return n >= 75 ? 'Legend' : n >= 30 ? 'Sage' : n >= 10 ? 'Explorer' : 'Hatchling'; };
+function wear(h) {
+  save.hats = save.hats || [];
+  if (!save.hats.includes(h)) { if (save.coins < HATS[h]) return toast(`You need ${HATS[h]} coins.`); save.coins -= HATS[h]; save.hats.push(h); }
+  save.hat = save.hat === h ? '' : h; persist(); render();
+}
+function collectionCards() {
+  const w = words();
+  return `<div class="card"><h3>${face()} ${M.name} the ${stage()}</h3><div class="muted">Grows at 10, 30 and 75 words reaching silver.</div><div class="seg">${Object.entries(HATS).map(([h, p]) => `<button class="${save.hat === h ? 'on' : ''}" onclick="wear('${h}')">${h} ${(save.hats || []).includes(h) ? 'owned' : p + ' coins'}</button>`).join('')}</div></div>
+  <div class="card"><h3>Word album · ${w.length}</h3><div style="max-height:260px;overflow-y:auto">${w.map(x => `<div class="pw" style="${x.c.due <= todayKey() ? 'opacity:.5' : ''}"><span class="zh">${x.c.box >= 5 ? '🥇' : x.c.box >= 3 ? '🥈' : '🥉'} ${x.hanzi}</span><small>${x.translation}</small></div>`).join('') || '<div class="muted">Answer words correctly to collect them. Faded cards are due for review.</div>'}</div></div>`;
+}
+
+/* story chapters */
+const chapter = ri => window.Q_STORIES?.[languageId]?.[ri];
+function openStory(ri) {
+  const lines = chapter(ri).slice(0, -1).map(l => l.split('|')), [q, ...opts] = chapter(ri).at(-1).split('|');
+  $('preIn').innerHTML = `<div class="pre-h"><div class="em" style="background:#22334b">${face()}</div><div><strong>Chapter ${ri + 1}</strong><div class="muted">${regions[ri].name}</div></div></div>
+  ${lines.map(([t, tr, py], i) => `<div class="card" style="margin:10px 0 0"><button class="lnk" style="font-size:18px;text-decoration:none" onclick="speak(chapter(${ri})[${i}].split('|')[0])">${ic('spk')} ${t}</button>${py && save.showPinyin ? `<div class="pin" style="font-size:14px">${py}</div>` : ''}<details class="muted"><summary>Translation</summary>${tr}</details></div>`).join('')}
+  <h5>${q}</h5>${shuffle(opts).map(o => `<button class="ans" onclick="answerStory(this,${ri},${o === opts[0]})">${o}</button>`).join('')}
+  <button class="go ghost" onclick="closePre();render()">Close</button>`;
+  $('pre').classList.add('open');
+}
+function answerStory(btn, ri, ok) {
+  btn.classList.add(ok ? 'ok' : 'no'); tone(ok);
+  if (!ok || (save.stories || []).includes(ri)) return;
+  save.stories = [...(save.stories || []), ri]; save.coins += 30; persist(); hud(); toast('Chapter complete: +30 coins');
+}
+function storyButton(ns) {
+  const ri = ns[0].ri;
+  if (!chapter(ri) || !(save.freePlay || ns.every(nodeDone))) return '';
+  return `<button class="go ghost" style="margin:4px 0" onclick="openStory(${ri})">📖 Story chapter ${(save.stories || []).includes(ri) ? '✓' : '· 30 coins'}</button>`;
+}
 
 const achievementDefs = content.achievements || [];
 const tierColors = content.tierColors || {};
@@ -464,11 +728,12 @@ function loop() {
 }
 
 /* HUD + tabs */
+const liveStreak = () => save.lastDay && Math.round((Date.parse(todayKey()) - Date.parse(save.lastDay)) / 864e5) - 1 <= (save.freezes || 0) ? save.dayStreak : 0;
 function hud() {
   const l = lvl();
   $('lv').textContent = 'Lv ' + l; $('xpb').style.width = (save.xp % 100) + '%';
-  $('dayS').innerHTML = ic('flame', 'f fl') + ' ' + save.dayStreak; $('hr').innerHTML = ic('heart', 'f hr') + ' ' + save.hearts; $('co').innerHTML = ic('coin', 'cn') + ' ' + save.coins;
-  const tabs = [['home', 'map', 'Quests'], ['review', 'cycle', 'Review'], ['me', 'orb', 'Profile']];
+  $('dayS').innerHTML = ic('flame', 'f fl') + ' ' + liveStreak(); $('hr').innerHTML = ic('heart', 'f hr') + ' ' + save.hearts; $('co').innerHTML = ic('coin', 'cn') + ' ' + save.coins;
+  const tabs = [['home', 'map', 'Quests'], ['review', 'cycle', 'Review'], ['ranks', 'trophy', 'Ranks'], ['me', 'orb', 'Profile']];
   $('tabs').innerHTML = tabs.map(([id, gi, nm]) => `<button class="tab ${tab === id ? 'on' : ''}" onclick="go('${id}')"><span>${ic(gi)}</span>${nm}${id === 'review' && save.missed.length ? `<em>${save.missed.length}</em>` : ''}</button>`).join('');
 }
 function go(t) { tab = t; render(); scrollTo(0, 0); }
@@ -477,14 +742,14 @@ function switchLanguage(id) {
   try { localStorage.setItem('mq-language', id); } catch (e) {}
   location.search = `?lang=${encodeURIComponent(id)}`;
 }
-function render() { hud(); $('view').innerHTML = tab === 'home' ? viewHome() : tab === 'review' ? viewReview() : viewMe(); }
+function render() { hud(); $('view').className = 'view ' + tab; $('view').innerHTML = tab === 'home' ? viewHome() : tab === 'review' ? viewReview() : tab === 'ranks' ? viewRanks() : viewMe(); }
 
 function viewHome() {
   const nx = nextNode(), doneToday = save.dailyDate === todayKey();
-  let h = `<div class="card"><div class="hero"><div class="big">${nx ? nx.icon : '🏯'}</div><div><strong>${nx ? nx.name : 'All quests conquered!'}</strong><div class="muted">${nx ? nx.region + ' · ' + nx.desc : 'Replay any quest to earn 3 stars.'}</div></div></div>
+  let h = `<aside><div class="card"><div class="hero"><div class="big">${nx ? nx.icon : '🏯'}</div><div><strong>${nx ? nx.name : 'All quests conquered!'}</strong><div class="muted">${nx ? nx.region + ' · ' + nx.desc : 'Replay any quest to earn 3 stars.'}</div></div></div>
   <button class="go" onclick="startQuest(${nx ? nx.ri : 0},${nx ? nx.qi : 0})">${nx ? 'Continue' : 'Play again'}</button>
   <div class="muted" style="margin-top:10px">${doneToday ? ' Daily goal done. Come back tomorrow to keep your streak.' : ' Finish one quest today for +30 XP and to keep your streak.'} · ${save.completed.length}/${mapNodes.length} quests done</div></div>`;
-  h += practiceCard();
+  h += practiceCard() + dailyCard() + '</aside><div class="path">';
   const OFF = [0, 52, 0, -52, 0];
   [...new Set(mapNodes.map(n => n.tier))].forEach((t, ti) => {
     const ns = mapNodes.filter(n => n.tier === t);
@@ -499,9 +764,9 @@ function viewHome() {
       <div class="nw" style="transform:translateX(${off}px)"><button class="node ${open ? '' : 'lock'} ${isNext ? 'next' : ''}" style="--c:${tierColor(n.tier)}" aria-label="${n.name}" onclick="tapNode(${mapNodes.indexOf(n)})">${open ? n.icon : ic('lock')}${isNext ? '<span class="start">START</span>' : ''}</button></div>
       <div class="lab" style="${side}"><div class="nm">${n.name}</div><div class="stars">${done ? [0, 1, 2].map(k => ic('star', k < st ? 'f' : '')).join('') : ''}</div></div></div>`;
     });
-    h += '</section>';
+    h += bossButton(ns) + storyButton(ns) + '</section>';
   });
-  return h;
+  return h + '</div>';
 }
 function tapNode(i) {
   const n = mapNodes[i];
@@ -512,16 +777,17 @@ const TYPE_LBL = { 'Vocabulary': 'Vocabulary', 'Meaning': 'Sentence meaning', 'I
 function preview(n) {
   const items = regions[n.ri].quests[n.qi].items, cnt = {};
   items.forEach(it => { const l = TYPE_LBL[it.type] || it.type; cnt[l] = (cnt[l] || 0) + 1; });
-  const words = items.filter(it => ['Vocabulary', 'Idiom (成语)', 'Meaning'].includes(it.type)).slice(0, 6);
+  const words = items.filter(it => WORDY.includes(it.type)).slice(0, 6);
   const st = save.stars[`${n.ri}-${n.qi}`] || 0;
   $('preIn').innerHTML = `<div class="pre-h" style="--c:${tierColor(n.tier)}"><div class="em">${n.icon}</div><div><strong>${n.name}</strong><div class="muted">${n.region}</div></div></div>
   <h5>What you’ll learn</h5><div class="muted" style="font-size:15px;color:var(--text)">${n.desc}</div>
   ${words.length ? `<h5>A taste of what’s inside</h5>${words.map(w => `<div class="pw"><span class="zh">${w.hanzi}</span><small>${w.translation}</small></div>`).join('')}` : ''}
-  <h5>10 mixed questions · a fresh mix every play</h5>
+  <h5>${Math.max(10, items.length)} mixed questions · a fresh mix every play</h5>
   <div class="chips">${Object.entries(cnt).map(([k, v]) => `<span>${k} × ${v}</span>`).join('')}</div>
   <button class="go" onclick="closePre();startQuest(${n.ri},${n.qi})">${nodeDone(n) ? 'Play again' + (st ? ' · best ' + st + '/3 stars' : '') : 'Start quest'}</button>
   <button class="go ghost" style="margin-top:10px" onclick="closePre()">Not now</button>`;
   $('pre').classList.add('open');
+  if (matchMedia('(min-width:900px)').matches) $('preIn').querySelector('.go').focus();
 }
 function closePre() { $('pre').classList.remove('open'); }
 function viewReview() {
@@ -535,7 +801,8 @@ function viewMe() {
   const l = lvl(), rank = l >= 8 ? 'Mythic' : l >= 5 ? 'Legendary' : l >= 3 ? 'Epic' : 'Rare';
   const am = save.audioMode || 'auto';
   return `<div class="card"><h3>Language</h3><div class="seg">${Object.entries(window.Q_CONTENT_PACKS).map(([id, pack]) => `<button class="${id === languageId ? 'on' : ''}" onclick="switchLanguage('${id}')">${pack.languageName}</button>`).join('')}</div><div class="muted">Each language keeps separate progress.</div></div>
-  <div class="card"><div class="hero"><div class="big" style="filter:drop-shadow(0 0 12px ${l >= 8 ? '#c084fc' : l >= 5 ? '#f2bd61' : l >= 3 ? '#60a5fa' : '#3eb489'})">${l >= 5 ? '🐉' : '🐲'}</div><div><strong>Longlong · 龙龙 <span class="muted">${rank}</span></strong><div class="muted">Level ${l} · ${save.xp} XP · best combo ${save.bestStreak}</div></div></div></div>
+  <div class="card"><div class="hero"><div class="big" style="filter:drop-shadow(0 0 12px ${l >= 8 ? '#c084fc' : l >= 5 ? '#f2bd61' : l >= 3 ? '#60a5fa' : '#3eb489'})">${M.face}</div><div><strong>${M.name} <span class="muted">${rank}</span></strong><div class="muted">Level ${l} · ${save.xp} XP · best combo ${save.bestStreak}</div></div></div></div>
+  ${collectionCards()}
   <div class="card"><h3>Badges ${save.unlockedAch.length}/${achievementDefs.length}</h3><div class="badges">${achievementDefs.map(a => `<div class="ach ${save.unlockedAch.includes(a.id) ? 'on' : ''}">${ic(a.icon)}${a.label}</div>`).join('')}</div></div>
   <div class="card"><h3>Skills</h3>${Object.entries(save.skills).map(([k, v]) => `<div class="skill"><div><span>${k}</span><span class="muted">${Math.min(100, v)}%</span></div><div class="bar"><i style="width:${Math.min(100, v)}%"></i></div></div>`).join('')}</div>
   <div class="card"><h3>Audio Engine</h3>
@@ -547,7 +814,9 @@ function viewMe() {
     </div>
     <button class="go ghost" style="padding:11px 14px;font-size:14px" onclick="speak(content.testText || 'Hello', 0.85)">${ic('spk')} Test Audio</button>
   </div>
-  <div class="card"><h3>Settings</h3>${setRow('showPinyin', '拼音 Show pinyin')}${setRow('autoSpeak', ' Read questions aloud')}${setRow('listenQ', 'Listening questions')}${setRow('sfx', ' Sound effects')}${setRow('haptics', ' Vibration')}${setRow('freePlay', ' Free play (unlock all)')}
+  <div class="card"><h3>Streak freeze · ${save.freezes || 0}/2</h3><div class="muted" style="margin-bottom:10px">Each freeze covers one missed day.</div><button class="go ghost" onclick="buyFreeze()">Buy for 100 coins</button></div>
+  <div class="card"><h3>Backup</h3><div class="muted" style="margin-bottom:10px">Keep this file private. Restoring replaces progress on this device.</div><button class="go ghost" onclick="exportSave()">Download backup</button><label class="lnk" style="display:block">Restore from file<input type="file" accept=".json" hidden onchange="importSave(this.files[0])"></label></div>
+  <div class="card"><h3>Settings</h3>${isZh ? setRow('showPinyin', '拼音 Show pinyin') : ''}${setRow('autoSpeak', ' Read questions aloud')}${setRow('listenQ', 'Listening questions')}${setRow('sfx', ' Sound effects')}${setRow('haptics', ' Vibration')}${setRow('freePlay', ' Free play (unlock all)')}
   <button class="set" onclick="resetAll()"><span style="color:var(--red)">${resetArm ? 'Tap again to erase everything' : 'Reset progress'}</span></button></div>`;
 }
 function resetAll() {
@@ -565,34 +834,42 @@ function build(base, ri, qi, oi) {
   return { ...base, ri, qi, oi, opts: o.map(x => x.text), correct: o.findIndex(x => x.ok) };
 }
 function begin(items, review, ri, qi, title) {
-  if (save.hearts <= 0) { save.hearts = 5; toast('Longlong restored your hearts '); }
+  if (save.hearts <= 0) { save.hearts = 5; toast(`${M.name} restored your hearts`); }
   S = { items, total: items.length, i: 0, right: 0, wrong: 0, combo: 0, review, ri, qi, xp: 0, title };
   $('quiz').classList.add('open'); persist(); hud(); ask();
 }
 function muteListen() {
   stopAudio();
   save.listenQ = false; persist(); toast('Listening questions are off. You can turn them on in Profile.');
-  S.items.splice(S.i, 1); S.total = Math.max(1, S.total - 1);
+  const drop = (x, i) => i >= S.i && x.skill === 'Listening';
+  S.total = Math.max(1, S.total - S.items.filter((x, i) => drop(x, i) && !x.retry).length);
+  S.items = S.items.filter((x, i) => !drop(x, i));
   if (S.i >= S.items.length) finish(); else ask();
 }
 const sayOf = it => it.say === undefined ? it.hanzi : it.say;
-const WORDY = ['Vocabulary', 'Idiom (成语)', 'Meaning'], isS = x => x.type === 'Meaning' || /[。？！.!?]/.test(x.hanzi);
+const WORDY = ['Idiom', 'Vocabulary', 'Idiom (成语)', 'Meaning'], isS = x => x.type === 'Meaning' || /[。？！.!?]/.test(x.hanzi);
 const RAWP = ri => regions[ri].quests.flatMap(qq => qq.items).filter(x => WORDY.includes(x.type));
 function variants(it) {
   const out = [it], mk = (ex, o, c) => { const s = shuffle(o); return { ...it, ...ex, opts: s, correct: s.indexOf(c) }; };
   if (WORDY.includes(it.type)) {
     const same = x => x.hanzi !== it.hanzi && x.translation !== it.translation;
     const near = shuffle(RAWP(it.ri).filter(same)), far = shuffle(regions.flatMap((r, i) => i === it.ri ? [] : RAWP(i)).filter(same));
-    const p3 = f => [...near.filter(x => isS(x) === isS(it)), ...near, ...far].map(f).filter((v, i, a) => v !== f(it) && a.indexOf(v) === i).slice(0, 3);
+    const mine = (save.confused || {})[cardKey(it)] || [];
+    const p3 = f => [...[...near, ...far].map(f).filter(v => mine.includes(v)), ...[...near.filter(x => isS(x) === isS(it)), ...near, ...far].map(f)].filter((v, i, a) => v !== f(it) && a.indexOf(v) === i).slice(0, 3);
     const H = x => x.hanzi, P = x => x.pinyin, T = x => x.translation;
     out.push(
       mk({ type: `Pick the ${languageName}`, big: it.translation, sub: '', say: '' }, [it.hanzi, ...p3(H)], it.hanzi),
       mk({ type: 'Listen & choose', big: 'Listen…', sub: '', say: it.hanzi, skill: 'Listening' }, [it.translation, ...p3(T)], it.translation),
       mk({ type: 'Listen & pick', big: 'Listen…', sub: '', say: it.hanzi, skill: 'Listening' }, [it.hanzi, ...p3(H)], it.hanzi),
-      mk({ type: 'Match the pinyin', big: it.hanzi, sub: '' }, [it.pinyin, ...p3(P)], it.pinyin),
-      mk({ type: 'Read the pinyin', big: it.pinyin, sub: '' }, [it.translation, ...p3(T)], it.translation));
+      ...(isZh ? [mk({ type: 'Match the pinyin', big: it.hanzi, sub: '' }, [it.pinyin, ...p3(P)], it.pinyin),
+      mk({ type: 'Read the pinyin', big: it.pinyin, sub: '' }, [it.translation, ...p3(T)], it.translation)] : []));
+    if (!isS(it) && (save.srs || {})[cardKey(it)]?.box >= 2) out.push({ ...it, type: 'Type it', typed: true, explain: `${it.hanzi}${isZh ? ` (${it.pinyin})` : ''} means “${it.translation}”.` });
+    if (isS(it) && window.Intl?.Segmenter) {
+      const tiles = [...new Intl.Segmenter(ttsLang, { granularity: 'word' }).segment(it.hanzi)].filter(x => x.isWordLike).map(x => x.segment);
+      if (tiles.length > 1 && tiles.length < 15) out.push({ ...it, type: 'Dictation', skill: 'Listening', dictation: true, tiles, ans: tiles.join(''), say: it.hanzi, explain: `${it.hanzi} = ${it.translation}` });
+    }
     const ok = Math.random() < .5;
-    out.push({ ...it, type: 'True or false', stmt: `means “${ok ? it.translation : p3(T)[0]}”`, opts: ['True', 'False'], correct: ok ? 0 : 1, explain: `${it.hanzi} (${it.pinyin}) means “${it.translation}”.` });
+    out.push({ ...it, type: 'True or false', stmt: `means “${ok ? it.translation : p3(T)[0]}”`, opts: ['True', 'False'], correct: ok ? 0 : 1, explain: `${it.hanzi}${isZh ? ` (${it.pinyin})` : ''} means “${it.translation}”.` });
   }
   if (['Word order', 'Build the sentence'].includes(it.type) && it.hanzi.includes(' / ')) {
     const full = it.opts[it.correct];
@@ -612,10 +889,11 @@ function compose(bases, n) {
 }
 function askTiles(it, pct) {
   S.tb = { pool: shuffle(it.tiles.map(t => ({ t }))), got: [] };
-  $('quiz').innerHTML = `<div class="q-top"><button class="x" onclick="closeQuiz()" aria-label="Close">${ic('x')}</button><div class="bar"><i style="width:${pct}%"></i></div><div class="pill">${ic('heart', 'f hr')} ${save.hearts}</div></div>
-  <div class="q-body" id="qb"><span class="type">${it.retry ? 'Try again · ' : ''}Build the sentence</span><div class="tr" style="font-size:19px;margin:14px 0 18px">${it.translation}</div>
+  $('quiz').innerHTML = `<div class="q-top"><button class="x" onclick="closeQuiz()" aria-label="Close">${ic('x')}</button><div class="bar"><i style="width:${pct}%"></i></div><div class="pill">${ic('heart', 'f hr')} ${S.boss ? S.lives : save.hearts}</div></div>
+  <div class="q-body" id="qb"><span class="type">${it.retry ? 'Try again · ' : ''}${it.dictation ? 'Write what you hear' : 'Build the sentence'}</span><div class="tr" style="font-size:19px;margin:14px 0 18px">${it.dictation ? `<button class="l-btn" onclick="speak(sayOf(S.items[S.i]), 0.9)">▶ Listen</button> <button class="l-btn slow" onclick="speak(sayOf(S.items[S.i]), 0.65)">🐢 Slow</button>` : it.translation}</div>
   <div class="tiles line" id="tLine"></div><div class="tiles" id="tBank"></div><button class="go" id="tGo" style="margin-top:20px" onclick="checkTiles()">Check</button></div>`;
   drawTiles();
+  if (it.dictation) setTimeout(() => { if (S && S.items[S.i] === it && !answered) speak(it.say, 0.85, true); }, 120);
 }
 function drawTiles() {
   const b = S.tb;
@@ -625,7 +903,7 @@ function drawTiles() {
 }
 function tileTap(n, line) { if (answered) return; const b = S.tb, [a, c] = line ? [b.got, b.pool] : [b.pool, b.got]; c.push(a.splice(n, 1)[0]); buzz(8); drawTiles(); }
 function checkTiles() { if (answered) return; const it = S.items[S.i]; pick(S.tb.got.map(x => x.t).join('') === it.ans ? it.correct : -2); }
-const practiceCard = () => `<div class="card prac"><button class="go ghost" onclick="startPractice(0)">${ic('bolt')} Quick practice</button><button class="go ghost" onclick="startPractice(1)">${ic('trophy')} Daily challenge ${save.dailyChDate === todayKey() ? ic('check') : '+50 XP'}</button></div>`;
+const practiceCard = () => `<div class="card prac" style="flex-wrap:wrap"><button class="go" style="flex-basis:100%" onclick="startRecap()">${ic('cycle')} Smart recap${dueCount() ? ' · ' + dueCount() + ' to review' : ''}</button><button class="go ghost" onclick="startBlitz()">⏱ Lightning${save.lightning ? ' · best ' + save.lightning : ''}</button><button class="go ghost" onclick="startPractice(0)">${ic('bolt')} Quick practice</button><button class="go ghost" onclick="startPractice(1)">${ic('trophy')} Daily challenge ${save.dailyChDate === todayKey() ? ic('check') : '+50 XP'}</button></div>`;
 function startPractice(daily) {
   const done = mapNodes.filter(n => save.freePlay || nodeDone(n));
   const src = (done.length ? done : [mapNodes[0]]).flatMap(n => regions[n.ri].quests[n.qi].items.map((x, oi) => build(x, n.ri, n.qi, oi)));
@@ -634,14 +912,15 @@ function startPractice(daily) {
 function startQuest(ri, qi) { const its = regions[ri].quests[qi].items.map((x, oi) => build(x, ri, qi, oi)); begin(compose(its, Math.max(10, its.length)), false, ri, qi); }
 function startReview() { if (save.missed.length) begin(compose(save.missed.map(m => build(regions[m.ri].quests[m.qi].items[m.oi], m.ri, m.qi, m.oi)), Math.min(10, Math.max(5, save.missed.length))), true); }
 function closeQuiz() { stopAudio(); $('quiz').classList.remove('open'); $('sheet').classList.remove('show'); S = null; render(); }
-const hideTr = it => ['Meaning', 'Vocabulary', 'Idiom (成语)'].includes(it.type);
+const hideTr = it => ['Meaning', 'Vocabulary', 'Idiom (成语)'].includes(it.type) || it.opts.includes(it.translation);
 
 function ask() {
   answered = false; $('sheet').classList.remove('show'); stopAudio();
   const it = S.items[S.i], pct = (S.i / S.items.length) * 100;
+  if (it.typed) return askType(it, pct);
   if (it.tiles) return askTiles(it, pct);
   const isListen = it.skill === 'Listening';
-  $('quiz').innerHTML = `<div class="q-top"><button class="x" onclick="closeQuiz()" aria-label="Close">${ic('x')}</button><div class="bar"><i style="width:${pct}%"></i></div><div class="pill">${ic('heart', 'f hr')} ${save.hearts}</div></div>
+  $('quiz').innerHTML = `<div class="q-top"><button class="x" onclick="closeQuiz()" aria-label="Close">${ic('x')}</button><div class="bar"><i style="width:${pct}%"></i></div><div class="pill">${ic('heart', 'f hr')} ${S.boss ? S.lives : save.hearts}</div></div>
   <div class="q-body" id="qb"><span class="type">${it.retry ? 'Try again · ' : ''}${it.type}</span>${S.combo >= 2 ? `<span class="combo"> ${S.combo} combo</span>` : ''}
   ${isListen ? `
     <div class="listen-panel">
@@ -650,59 +929,73 @@ function ask() {
         <button class="l-btn slow" onclick="speak(sayOf(S.items[S.i]), 0.65)" aria-label="Play slowly">🐢 Slow</button>
       </div>
       <div class="audio-status" id="audioStatus">Tap ▶ Listen to hear audio.</div>
-      <div style="margin-top:8px"><button class="lnk" onclick="this.outerHTML='<div class=\\'pin\\' style=\\'margin-top:4px\\'>'+S.items[S.i].pinyin+'</div>'">Show pinyin hint</button></div>
+      <div style="margin-top:8px"><button class="lnk" onclick="this.outerHTML='<div class=\\'pin\\' style=\\'margin-top:4px\\'>'+S.items[S.i].pinyin+'</div>'">${isZh ? 'Show pinyin hint' : 'Show hint'}</button></div>
     </div>
     <div class="tr" style="text-align:center"><button class="lnk" onclick="muteListen()">Can’t hear anything? Turn off listening questions</button></div>
   ` : `
-    <div class="hanzi" style="${(it.big ?? it.hanzi).length > 12 ? 'font-size:26px' : ''}"><span>${it.big ?? it.hanzi}</span><button class="say" onclick="speak(sayOf(S.items[S.i]), 0.85)" aria-label="Listen">${ic('spk')}</button></div>
-    <div class="pin" id="pin">${it.sub === '' ? '' : save.showPinyin ? (it.sub ?? it.pinyin) : `<button onclick="this.parentNode.textContent=S.items[S.i].pinyin">Show pinyin</button>`}</div>
+    <div class="hanzi" style="${(it.big ?? it.hanzi).length > 12 ? 'font-size:26px' : ''}"><span>${it.big ?? it.hanzi}</span>${sayOf(it) ? `<button class="say" onclick="speak(sayOf(S.items[S.i]), 0.85)" aria-label="Listen">${ic('spk')}</button>` : ''}</div>
+    <div class="pin" id="pin">${it.sub === '' ? '' : isZh && save.showPinyin ? (it.sub ?? it.pinyin) : `<button onclick="this.parentNode.textContent=S.items[S.i].pinyin">${isZh ? 'Show pinyin' : 'Show hint'}</button>`}</div>
     ${it.stmt ? `<div class="tr">${it.stmt}</div>` : hideTr(it) || it.big ? '' : `<div class="tr">${it.translation}</div>`}
   `}
-  <div>${it.opts.map((o, n) => `<button class="ans ${/[\u4e00-\u9fff]/.test(o) ? 'cjk' : ''}" id="a${n}" onclick="pick(${n})"><i>${n + 1}</i><span>${o}</span></button>`).join('')}</div></div>`;
+  <div>${it.opts.map((o, n) => `<button class="ans ${/[\u4e00-\u9fff]/.test(o) ? 'cjk' : ''}" id="a${n}" onclick="pick(${n})"><i>${n + 1}</i><span>${o}</span></button>`).join('')}</div><div class="muted kbd">Keys: 1–${it.opts.length} answer · Enter continue · R replay audio · Esc close</div></div>`;
   if (save.autoSpeak || isListen) {
     setTimeout(() => { if (S && S.items[S.i] === it && !answered) speak(sayOf(it), 0.85, true); }, 120);
   }
 }
 
-function addXp(n) { const b = lvl(); save.xp += n; S.xp += n; if (lvl() > b) { setTimeout(() => { toast(` Level up! You’re now level ${lvl()}`); confetti(80); buzz([30, 40, 30]); }, 500); } }
+function addXp(n) { const b = lvl(); save.weekXp = weekXp() + n; save.week = weekKey(); save.xp += n; S.xp += n; if (lvl() > b) { setTimeout(() => { toast(` Level up! You’re now level ${lvl()}`); confetti(80); buzz([30, 40, 30]); }, 500); } }
 function pick(n) {
   if (answered || !S) return; answered = true;
   const it = S.items[S.i], ok = n === it.correct; tone(ok); buzz(ok ? 15 : [40, 30, 40]);
+  if (!it.retry) grade(it, ok);
+  if (S.title === 'Recap done') today().recap++;
+  if (!ok && n >= 0) { const c = save.confused = save.confused || {}, k = cardKey(it); c[k] = [...new Set([it.opts[n], ...(c[k] || [])])].slice(0, 3); }
   document.querySelectorAll('.ans').forEach((b, i) => { b.disabled = true; if (i === it.correct) b.classList.add('ok'); else if (i === n) b.classList.add('no'); });
   const same = m => m.ri === it.ri && m.qi === it.qi && m.oi === it.oi;
   let title;
   if (ok) {
-    S.combo++; save.streak++; save.bestStreak = Math.max(save.bestStreak, save.streak);
+    S.combo++; today().combo = Math.max(today().combo, S.combo); save.streak++; save.bestStreak = Math.max(save.bestStreak, save.streak);
     if (!it.retry) S.right++;
     save.missed = save.missed.filter(m => !same(m));
     const gain = 10 + Math.min(S.combo, 5) * 2, c = 3 + Math.min(S.combo, 5);
     addXp(gain); save.coins += c;
-    const sk = it.skill || (['Meaning', 'Vocabulary', 'Idiom (成语)'].includes(it.type) ? 'Vocabulary' : it.type === 'Reading' ? 'Reading' : ['Word order', 'Build the sentence', 'Complete the sentence'].includes(it.type) ? 'Grammar' : 'Conversation');
+    const sk = it.skill || (['Meaning', 'Vocabulary', 'Idiom', 'Idiom (成语)'].includes(it.type) ? 'Vocabulary' : it.type === 'Reading' ? 'Reading' : /pinyin|^Pick the|True or false|Type it/.test(it.type) ? 'Vocabulary' : ['Grammar', 'Word order', 'Build the sentence', 'Complete the sentence'].includes(it.type) ? 'Grammar' : 'Conversation');
     save.skills[sk] = Math.min(100, save.skills[sk] + 5);
     title = ` Correct! +${gain} XP${S.combo > 1 ? ' · ' + S.combo + ' combo' : ''}`;
     confetti(14);
+    if (S.combo === 3 || S.combo % 5 === 0) cheer(`${M.yay} ${S.combo} in a row!`);
   } else {
-    S.combo = 0; save.streak = 0; save.hearts = Math.max(0, save.hearts - 1);
-    if (!it.retry) { S.wrong++; S.items.push({ ...it, retry: true }); }
+    S.combo = 0; save.streak = 0; if (S.boss) S.lives--; else if (!S.blitz) save.hearts = Math.max(0, save.hearts - 1);
+    if (!it.retry) { S.wrong++; if (!S.boss && !S.blitz) S.items.push({ ...it, retry: true }); }
     if (!save.missed.some(same)) save.missed.push({ ri: it.ri, qi: it.qi, oi: it.oi });
-    title = 'Not quite. You’ll see this one again.';
+    title = S.boss ? `Not quite. ${S.lives} boss lives left.` : 'Not quite. You’ll see this one again.';
+    cheer(['Mistakes are how you learn.', 'So close. You’ll get it next time.', 'Keep going, I believe in you.'][S.wrong % 3]);
   }
-  checkAch(); persist(); hud();
+  checkAch(); checkChest(); persist(); hud();
+  if (S.blitz) { const run = S; setTimeout(() => { if (S === run && !run.done) next(); }, 500); return; }
   const last = S.i === S.items.length - 1;
   $('sheet').className = 'sheet show ' + (ok ? 'good' : 'bad');
-  $('sheet').innerHTML = `<div class="sheet-in"><h4>${ic(ok ? 'check' : 'x')} ${title}</h4><p>${it.explain}</p><button class="go" onclick="next()">${last ? 'Finish' : 'Continue'}</button></div>`;
+  $('sheet').innerHTML = `<div class="sheet-in"><h4>${ic(ok ? 'check' : 'x')} ${title}</h4><p>${it.explain}</p><button class="go" onclick="next()">${last || (S.boss && S.lives <= 0) ? 'Finish' : 'Continue'}</button></div>`;
   $('qb').classList.add('pad');
 }
-function next() { if (!answered) return; if (S.i < S.items.length - 1) { S.i++; ask(); } else finish(); }
+function next() { if (!answered) return; if (S.i < S.items.length - 1 && !(S.boss && S.lives <= 0)) { S.i++; ask(); } else finish(); }
 function checkAch() {
   const got = achievementDefs.filter(a => !save.unlockedAch.includes(a.id) && a.check(save));
   got.forEach(a => { save.unlockedAch.push(a.id); save.coins += 15; });
-  if (got.length) setTimeout(() => { toast(` Badge: ${got.map(a => a.label).join(', ')} (+15 )`); confetti(40); }, 300);
+  if (got.length) setTimeout(() => { toast(` Badge: ${got.map(a => a.label).join(', ')} (+15 coins)`); confetti(40); }, 300);
 }
 function finish() {
+  if (S.done) return; S.done = true; clearInterval(S.timer);
   stopAudio();
+  if (S.boss) {
+    S.failed = S.lives <= 0;
+    if (S.failed) S.title = 'The boss wins this time';
+    else if (!crowned(S.ri)) { save.crowns = [...(save.crowns || []), S.ri]; save.coins += 100; }
+  }
+  if (S.blitz) { save.lightning = Math.max(save.lightning || 0, S.right); S.title = `${S.right} right in 60 seconds`; S.total = S.right + S.wrong; }
+  today().rounds++; checkChest();
   $('sheet').classList.remove('show');
-  const perfect = S.wrong === 0, stars = perfect ? 3 : S.wrong <= 2 ? 2 : 1;
+  const perfect = S.wrong === 0 && !S.blitz, stars = perfect ? 3 : S.wrong <= 2 ? 2 : 1;
   if (perfect) save.perfects++;
   let bonus = 0;
   if (!S.review) {
@@ -713,25 +1006,35 @@ function finish() {
   if (S.daily && save.dailyChDate !== todayKey()) { save.dailyChDate = todayKey(); bonus += 50; save.coins += 20; }
   if (save.dailyDate !== todayKey()) {
     const y = dayKey(new Date(Date.now() - 864e5));
-    save.dayStreak = save.lastDay === y ? save.dayStreak + 1 : 1;
+    const missed = save.lastDay ? Math.round((Date.parse(todayKey()) - Date.parse(save.lastDay)) / 864e5) - 1 : 0;
+    const frozen = missed > 0 && missed <= (save.freezes || 0);
+    if (frozen) save.freezes -= missed;
+    save.dayStreak = save.lastDay === y || frozen ? save.dayStreak + 1 : 1;
     save.dailyDate = save.lastDay = todayKey(); bonus += 30;
   }
   addXp(bonus); checkAch(); persist(); hud(); confetti(perfect ? 90 : 45); buzz([20, 30, 60]);
+  save.runs = [...(save.runs || []), { title: S.review ? S.title || 'Review' : regions[S.ri].quests[S.qi].title, xp: S.xp, date: todayKey() }].sort((a, b) => b.xp - a.xp).slice(0, 10);
+  persist(); submitScore().catch(() => {}); fanfare(); cheer(`${M.yay} ${perfect ? 'A perfect run!' : 'Quest done!'}`);
   const nx = !S.review && nextNode(), pcs = S.total;
-  $('quiz').innerHTML = `<div class="q-body"><div class="res"><div class="st">${[1, 2, 3].map(n => `<span style="animation-delay:${n * .25}s">${ic('star', n <= stars || S.review ? 'f' : '')}</span>`).join('')}</div>
-  <h2>${perfect ? 'Flawless!' : S.title || (S.review ? 'Review done' : 'Quest complete')}</h2><div class="muted">${perfect ? 'Not a single slip. Longlong’s orb is glowing.' : 'Misses are saved in Review so you can fix them later.'}</div>
+  $('quiz').innerHTML = `<div class="q-body"><div class="res"><div class="st">${[1, 2, 3].map(n => `<span style="animation-delay:${n * .25}s">${ic('star', n <= stars || (S.review && !S.failed) ? 'f' : '')}</span>`).join('')}</div>
+  <h2>${perfect ? 'Flawless!' : S.title || (S.review ? 'Review done' : 'Quest complete')}</h2><div class="muted">${perfect ? `Not a single slip. ${M.name} is proud of you.` : 'Misses are saved in Review so you can fix them later.'}</div>
   <div class="stats"><div>${S.right}/${pcs}<small>first try</small></div><div>+${S.xp}<small>XP</small></div><div>${ic('flame', 'f fl')} ${save.dayStreak}<small>day streak</small></div></div>
   ${nx ? `<button class="go" onclick="startQuest(${nx.ri},${nx.qi})">Next: ${nx.name}</button>` : ''}
   <button class="go ${nx ? 'ghost' : ''}" onclick="closeQuiz()">Back to path</button></div></div>`;
 }
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePre();
   if (!S) return;
-  if (e.key === 'Escape') closeQuiz();
-  else if (!answered && ['1', '2', '3', '4'].includes(e.key)) pick(+e.key - 1);
-  else if (answered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); }
+  if (e.key === 'Escape') return closeQuiz();
+  if (e.target.tagName === 'INPUT') return;
+  if (0) {}
+  else if (!answered && ['1', '2', '3', '4'].includes(e.key) && !S.items[S.i].tiles && !S.items[S.i].typed && +e.key <= S.items[S.i].opts.length) pick(+e.key - 1);
+  else if (answered && !S.blitz && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); next(); }
   else if (e.key.toLowerCase() === 'r') speak(sayOf(S.items[S.i]), 0.85);
 });
+document.title = `${content.languageName} Quest`;
 render();
+cheer(M.hi);
 </script>
 <script>
 if ('serviceWorker' in navigator) {

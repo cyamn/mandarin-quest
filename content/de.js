@@ -1111,15 +1111,17 @@ window.Q_CONTENT_PACKS.de = (() => {
 
   const mapNodes = [];
   const EXTRA = [];
+  regions[5].quests.push({"title": "Proverbs & wordplay", "desc": "Well-known sayings with figurative meanings", "icon": "🦉", "items": [{"type": "Vocabulary", "text": "Übung macht den Meister.", "secondary": "proverb", "translation": "Practice makes perfect.", "opts": ["Practice makes perfect.", "The master knows best.", "No pain, no gain.", "Haste makes waste."], "correct": 0, "explain": "Literally: practice makes the master."}, {"type": "Vocabulary", "text": "Morgenstund hat Gold im Mund.", "secondary": "proverb", "translation": "The early bird catches the worm.", "opts": ["The early bird catches the worm.", "Silence is golden.", "All that glitters is not gold.", "Tomorrow is another day."], "correct": 0, "explain": "Literally: the morning hour has gold in its mouth."}, {"type": "Vocabulary", "text": "Ich verstehe nur Bahnhof.", "secondary": "idiom", "translation": "It’s all Greek to me.", "opts": ["It’s all Greek to me.", "I am at the station.", "I understand perfectly.", "I missed my train."], "correct": 0, "explain": "Literally: I only understand “station”."}, {"type": "Vocabulary", "text": "Da liegt der Hund begraben.", "secondary": "idiom", "translation": "That’s the crux of the matter.", "opts": ["That’s the crux of the matter.", "Let sleeping dogs lie.", "That ship has sailed.", "It is a dead end."], "correct": 0, "explain": "Literally: that is where the dog is buried."}, {"type": "Meaning", "text": "Er hat den Nagel auf den Kopf getroffen.", "secondary": "idiomatic", "translation": "He hit the nail on the head.", "opts": ["He hit the nail on the head.", "He hurt his head.", "He lost his temper.", "He missed the point."], "correct": 0, "explain": "The same image as in English."}, {"type": "Meaning", "text": "Das ist nicht mein Bier.", "secondary": "colloquial", "translation": "That’s none of my business.", "opts": ["That’s none of my business.", "I did not order a drink.", "That is not my fault.", "I do not like it."], "correct": 0, "explain": "Literally: that is not my beer."}]});
+  const tierDone = (s, ri) => regions[ri].quests.every((_, qi) => s.completed.includes(`${ri}-${qi}`));
   const questCount = regions.reduce((total, region) => total + region.quests.length, 0);
 
   const achievements = [
     { id: 'first', icon: 'sprout', label: 'First step', check: s => s.completed.length >= 1 },
-    { id: 'a1_done', icon: 'compass', label: 'A1 Foundations', check: s => s.completed.length >= 3 },
-    { id: 'a2_done', icon: 'train', label: 'A2 Everyday Speaker', check: s => s.completed.length >= 6 },
-    { id: 'b1_done', icon: 'chat', label: 'B1 Independent', check: s => s.completed.length >= 9 },
-    { id: 'b2_done', icon: 'sparkles', label: 'B2 Fluent', check: s => s.completed.length >= 12 },
-    { id: 'c1_done', icon: 'gate', label: 'C1 Master', check: s => s.completed.length >= 15 },
+    { id: 'a1_done', icon: 'compass', label: 'A1 Foundations', check: s => tierDone(s, 0) },
+    { id: 'a2_done', icon: 'train', label: 'A2 Everyday Speaker', check: s => tierDone(s, 1) },
+    { id: 'b1_done', icon: 'chat', label: 'B1 Independent', check: s => tierDone(s, 2) },
+    { id: 'b2_done', icon: 'sparkles', label: 'B2 Fluent', check: s => tierDone(s, 3) },
+    { id: 'c1_done', icon: 'gate', label: 'C1 Master', check: s => tierDone(s, 4) },
     { id: 'all', icon: 'crown', label: 'C2 Complete', check: s => s.completed.length >= questCount },
     { id: 'perfect', icon: 'trophy', label: 'Perfection', check: s => s.perfects >= 1 }
   ];

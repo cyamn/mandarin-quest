@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Mandarin Quest: HSK 1 to 6",
-  "short_name": "Mandarin Quest",
-  "description": "Learn Mandarin from HSK 1 to HSK 6 with quests, practice, audio, and offline support.",
+  "name": "Language Quest",
+  "short_name": "Language Quest",
+  "description": "Learn Chinese, French and German with quests, practice, audio, and offline support.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
